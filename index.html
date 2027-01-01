@@ -319,6 +319,18 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 .modal .aksi{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
 .modal .aksi .kiri{margin-right:auto}
 .modal .panel-mode{padding:16px;border-radius:14px;background:#f8f7f2;border:1px solid #ebe6d6;margin-top:4px}
+.akun-head{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:var(--hijaubg);margin-bottom:14px}
+.akun-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.akun-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.akun-box{padding:10px 12px;border-radius:12px;border:1px solid var(--garis);background:#fff}
+.akun-box small{display:block;font-size:11px;color:var(--muted)}
+.akun-box b{display:block;font-size:13px;color:var(--teks);margin-top:2px}
+.akun-mapel-list{display:grid;gap:8px;max-height:240px;overflow:auto;padding-right:2px}
+.akun-mapel-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--garis);border-radius:12px;background:#fff}
+.akun-mapel-item b{display:block;font-size:13px;color:var(--teks)}
+.akun-mapel-item small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.akun-jtm{font-weight:700;color:var(--pri);font-size:12.5px;background:var(--hijaubg);padding:4px 9px;border-radius:999px;white-space:nowrap}
+@media (max-width:520px){.akun-meta{grid-template-columns:1fr}}
 
 /* ---------- PRINT ---------- */
 #print-area{display:none}
@@ -777,7 +789,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
     <span class="bubble"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21v-6M4 11V3M12 21v-10M12 7V3M20 21v-4M20 13V3M2 15h4M10 7h4M18 17h4"/></svg></span>
     <span class="lbl">Pengaturan</span>
   </button>
-  <button class="bn only-guru" onclick="bukaMenu()">
+  <button class="bn only-guru" onclick="bukaProfilGuru()">
     <span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
     <span class="bubble"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
     <span class="lbl">Akun</span>
@@ -1682,6 +1694,74 @@ function exportJSON(){
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download="cadangan_jadwal_mis_al_inayah.json"; a.click();
   toast("sukses","Cadangan diunduh","File JSON berhasil dibuat.",1800);
+}
+
+/* ---------- PROFIL AKUN GURU ---------- */
+function ringkasanMapelGuru(namaGuru){
+  const hasil = [];
+  mapelJTM().forEach(m=>{
+    const kelasDiampu = [];
+    let totalJtm = 0;
+    let totalTerisi = 0;
+    KELAS.forEach(k=>{
+      const pengampuKelas = guruOf(m.id, k);
+      const adaDiJadwal = (st.jadwal[k]||[]).some(row=>row.includes(m.id));
+      if (pengampuKelas === namaGuru || (!pengampuKelas && adaDiJadwal && st.wali[k] === namaGuru)){
+        kelasDiampu.push(k);
+        totalJtm += targetOf(m, k);
+        totalTerisi += terisi(k, m.id);
+      }
+    });
+    if (kelasDiampu.length){
+      hasil.push({id:m.id, nama:m.nama, kelas:kelasDiampu, jtm:totalJtm, terisi:totalTerisi});
+    }
+  });
+  return hasil;
+}
+function bukaProfilGuru(){
+  if (!sesi || adalahAdmin()){ bukaMenu(); return; }
+  const nama = sesi.nama;
+  const detail = (st.guruDetail||{})[nama] || {};
+  const idLabel = detail.jenis ? `${detail.jenis} ${detail.nomor || "-"}` : "Belum terdaftar";
+  const waliKelas = Object.keys(st.wali).filter(k=>st.wali[k]===nama);
+  const mapelGuru = ringkasanMapelGuru(nama);
+  const kelasDiajar = [...new Set([...waliKelas, ...mapelGuru.flatMap(x=>x.kelas)])];
+  const totalJtm = mapelGuru.reduce((s,x)=>s+x.jtm, 0);
+  const totalTerisi = mapelGuru.reduce((s,x)=>s+x.terisi, 0);
+
+  const listHtml = mapelGuru.length
+    ? mapelGuru.map(x=>`
+        <div class="akun-mapel-item">
+          <div><b>${esc(x.nama)}</b><small>Kelas ${esc(x.kelas.join(", "))}</small></div>
+          <span class="akun-jtm">${x.terisi}/${x.jtm} JTM</span>
+        </div>`).join("")
+    : `<div class="akun-box"><small>Belum ada mapel pengampu yang ditautkan pada akun ini.</small></div>`;
+
+  bukaModal(`
+    <h3>Profil Akun Guru</h3>
+    <div class="sub-modal">MI Al Inayah &middot; ${esc(tahunSemester())}</div>
+    <div class="akun-head">
+      <div class="akun-avatar">${inisial(nama)}</div>
+      <div style="min-width:0">
+        <div style="font-weight:700;font-size:15px;color:var(--pri)">${esc(nama)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">${waliKelas.length ? "Wali Kelas "+esc(waliKelas.join(", ")) : "Guru Mata Pelajaran"}</div>
+      </div>
+    </div>
+    <div class="akun-meta">
+      <div class="akun-box"><small>Identitas (NIP / NUPTK / NPK / PEGID)</small><b>${esc(idLabel)}</b></div>
+      <div class="akun-box"><small>Kelas yang diajar</small><b>${kelasDiajar.length ? "Kelas "+esc(kelasDiajar.join(", ")) : "Belum diatur"}</b></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:12px;font-weight:600;color:var(--muted)">Ringkasan Mapel Diampu</span>
+      <span class="badge" style="background:var(--hijaubg);color:var(--pri)">Total ${totalTerisi}/${totalJtm} JTM</span>
+    </div>
+    <div class="akun-mapel-list">${listHtml}</div>
+    <div class="aksi">
+      <button class="btn ghost" type="button" onclick="tutupModal();bukaMenu()">Menu lainnya</button>
+      <button class="btn hapus" type="button" onclick="tutupModal();keluar()">Keluar</button>
+      <button class="btn utama" type="button" onclick="tutupModal()">Tutup</button>
+    </div>
+  `);
 }
 
 /* ---------- RENDER ---------- */
