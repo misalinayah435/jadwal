@@ -1,3 +1,89 @@
+
+Koleksi
+Gambar
+Dijadwalkan
+Sesuaikan
+
+Selengkapnya
+Notebook baru
+Generator Laporan Kinerja
+Strategi Latihan TKA SD
+Generator Leger Nilai
+Integrasi SQL ke Google Sheets
+Transformasi Desain SmartGrade ke Modern
+Pembaruan Jadwal Cetak
+Jam Belajar MI
+Rekap Nilai Al Inayah
+Accidental Message
+Rencana Belanja Madrasah
+Pembuatan PDF Siswa
+Pembuatan Dokumen RPE
+Kalender 2027 PDF
+Pembuatan API Mobile
+Lembar Bacaan Hadits
+Pembaruan Rekap Nilai
+Pembaruan Pengaturan Tema
+**Panduan Pengembangan & Pembaruan File Excel Administrasi Guru (Semester Genap TA 2026/2027)** Halo!
+Soal Bahasa Indonesia
+API Kelulusan Mobile
+Pesan Rapor Kelas
+Ringkasan Data Bogor PIP
+Mengatasi Konflik Office
+Pembuatan Kisi-Kisi Responsive
+Kode Skrip Legger
+Pembuatan Catatan Rapor
+Percakapan dengan Gemini
+cetak jadwal tidak perlu ada ini. head tabel nama hari center alighmentr. jadi dibuat 1 halaman, lalu jika jadwal gabungan. per tabel smeua kelas hari senin, dibawhanya selasa dan seterusnya. cetak jadwal, lebar kolom hari samakan semua. pada tampilan mobile, saat cetak jadwal jangan zoom out tampilannya, tetap meneysuaikan tampilan mobile.
+
+File HTML yang telah diperbarui sudah siap:
+
+Ikon HTML
+jadwal_mis_al_inayah_v8
+ HTML 
+Perubahan yang diterapkan pada jadwal_mis_al_inayah_v8.html:
+
+Kotak info kelas dihapus pada cetak jadwal: Blok .info-kelas (Kelas 6B dan Wali Kelas) dihilangkan dari hasil cetak maupun pratinjau cetak, dan informasi kelas langsung ditampilkan pada judul kop cetak (JADWAL PELAJARAN KELAS ...).   
+jadwal_mis_al_inayah_v7.html
++ 1
+
+Header tabel rata tengah: Semua th pada .jadwal-cetak (termasuk Waktu dan nama hari) menggunakan text-align: center dan vertical-align: middle.   
+jadwal_mis_al_inayah_v7.html
+
+Lebar kolom hari diseragamkan: Tabel .jadwal-cetak menggunakan table-layout: fixed dengan <colgroup> sehingga kolom Waktu tetap proporsional (108px untuk per kelas, 76px untuk gabungan) dan semua kolom hari/kelas memiliki lebar yang persis sama.
+
+Jadwal gabungan 1 halaman per hari: Ditambahkan tab Gabungan (1 Halaman) untuk admin serta fungsi cetakGabungan() pada tombol Cetak semua kelas. Hasil cetaknya disusun dalam 1 halaman dengan urutan tabel Hari Senin (semua kelas), diikuti Hari Selasa, dan seterusnya sampai Hari Sabtu, dengan ukuran font dan tinggi sel yang dipadatkan di @media print agar muat dalam 1 halaman.
+
+Tampilan mobile tidak zoom out: Tabel pada pratinjau cetak dibungkus .tabel-cetak-wrap (overflow-x: auto) dan .page dibatasi max-width: 100%; overflow: hidden pada layar mobile (max-width: 760px), sehingga tampilan halaman tetap pas di layar ponsel dan tabel bisa digeser ke samping tanpa mengecilkan (zoom out) seluruh halaman.   
+jadwal_mis_al_inayah_v7.html
+
+tanda tangan sejajar, rapi. garisnya jangan terlalu panjang, jangan pakai garis, namanya dibuat bold, hapus blok yang dibawah tanda tangan, pada jadwal, atau cetak, tulisan jam ke dibuat lebih kecil atau berupa badge. pada tampilan mobile, menu yang bawah termausk tombol keluar maish tenggelam, harusnya diubat tetap, tanpa scroll.
+
+File HTML versi terbaru sudah siap:
+
+Ikon HTML
+jadwal_mis_al_inayah_v9
+ HTML 
+Perubahan yang diterapkan pada jadwal_mis_al_inayah_v9.html:
+
+Tanda tangan sejajar, tanpa garis, dan nama bold: Bagian jabatan dibungkus .jabatan (min-height: 34px) sehingga posisi nama Kepala Madrasah dan Guru Kelas sejajar persis. Garis di atas nama (border-top) dihapus dan nama dibuat bold (font-weight: 700).
+
+Blok krem di bawah tanda tangan dihapus saat cetak: Pada @media print, html, body dan #print-area diatur berlatar putih bersih (#fff) sehingga tidak ada lagi blok warna krem di bagian bawah halaman cetak.
+
+Label "JP ke-" menjadi badge kecil: Pada tabel jadwal maupun tabel cetak, tulisan JP ke- diubah menjadi badge kapsul kecil berlatar putih dengan teks lebih ringkas (9.5px di input jadwal, 8.5px di cetak per kelas, dan 7px di cetak gabungan).
+
+Menu bawah mobile & tombol Keluar tidak tenggelam: Sidebar pada layar mobile (max-width: 760px) ditambahkan height: 100dvh agar menyesuaikan tinggi layar ponsel yang sebenarnya (tidak terpotong bilah navigasi browser), sehingga bagian bawah menu termasuk tombol Keluar selalu terlihat tetap tanpa perlu di-scroll.   
+jadwal_mis_al_inayah_v8.html
++ 2
+
+
+
+
+
+
+
+Gemini adalah AI dan dapat membuat kesalahan.
+
+Menganalisis
 <!DOCTYPE html>
 <html lang="id" data-tema="hijau">
 <head>
@@ -197,7 +283,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:none}
 thead th{background:var(--hijaubg);color:var(--pri);font-weight:600;font-size:12.5px;white-space:nowrap}
 tfoot th{background:#faf9f4;font-weight:600}
 td.waktu{background:var(--hijaubg);color:var(--pri);font-weight:600;white-space:nowrap;text-align:center;width:150px;font-size:12.5px}
-td.waktu small{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:2px}
+td.waktu small{display:inline-block;font-weight:600;color:var(--pri);background:#fff;border:1px solid var(--garis);border-radius:999px;font-size:9.5px;padding:1px 7px;margin-top:4px;line-height:1.3}
 tr.masuk{animation:naik .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
 td.sel-cell{background:#fff;position:relative;min-width:150px;height:72px;cursor:pointer;transition:background .2s}
 td.sel-cell:hover{background:#fbfaf6}
@@ -279,7 +365,8 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 .jadwal-gabungan th{padding:4px 3px;font-size:9.5px}
 .jadwal-gabungan td{height:22px;padding:2px 3px;font-size:8.5px;line-height:1.15}
 .jadwal-gabungan th.col-waktu,.jadwal-gabungan td.waktu-c{width:76px}
-.jadwal-cetak td.waktu-c small{display:block;font-weight:500;color:#6c7670;font-size:10px}
+.jadwal-cetak td.waktu-c small{display:inline-block;font-weight:600;color:var(--pri);background:#fff;border:1px solid #d9d5c7;border-radius:999px;font-size:8.5px;padding:1px 6px;margin-top:3px;line-height:1.25}
+.jadwal-gabungan td.waktu-c small{font-size:7px;padding:0 5px;margin-top:1px}
 .jadwal-cetak td.kosong-c{color:#c8c4b6;font-weight:400}
 .k-mapel{background:#eef5f1;color:#17513a}
 .k-upacara{background:#e9eefb;color:#1d4f7e}
@@ -287,9 +374,11 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 .k-istirahat{background:#fbe3e0;color:#a8322a}
 .k-zuhur{background:#dff3e8;color:#1f7a52}
 .k-mulok{background:#efe8f7;color:#5b3583}
-.ttd{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:22px;text-align:center;font-size:12px;padding:0 60px}
-.ttd .garis{margin-top:52px;border-top:1px solid #1d2722;padding-top:4px;font-weight:600}
-.ttd small{color:var(--muted)}
+.ttd{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:22px;text-align:center;font-size:12px;padding:0 40px;align-items:start}
+.ttd > div{display:flex;flex-direction:column;align-items:center}
+.ttd .jabatan{min-height:34px;display:flex;flex-direction:column;justify-content:flex-end}
+.ttd .garis{margin-top:52px;border-top:none;padding-top:0;font-weight:700;font-size:12.5px}
+.ttd small{color:var(--muted);margin-top:2px}
 .catatan-cetak{margin-top:12px;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* ---------- TOAST ---------- */
@@ -321,8 +410,9 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 #print-area{display:none}
 @page{size:A4 landscape;margin:8mm}
 @media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
   body>*:not(#print-area){display:none!important}
-  #print-area{display:block!important}
+  #print-area{display:block!important;background:#fff!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .page{page-break-after:always;box-shadow:none;border:none;margin:0;padding:0;max-width:none;border-radius:0}
   .page:last-child{page-break-after:auto}
@@ -366,7 +456,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 /* ---------- MOBILE ---------- */
 @media (max-width:760px){
   /* sidebar: laci dari kiri, header & footer selalu terlihat */
-  .side{position:fixed;top:0;left:0;bottom:0;height:100vh;width:276px!important;flex:none;z-index:180;
+  .side{position:fixed;top:0;left:0;bottom:0;height:100vh;height:100dvh;width:276px!important;flex:none;z-index:180;
     transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:20px 0 40px -20px rgba(0,0,0,.4)}
   .side.buka{transform:none}
   .app.mini .side{width:276px!important}
@@ -1607,8 +1697,8 @@ function halamanKelas(k){
       </table>
     </div>
     <div class="ttd">
-      <div>Mengetahui,<br>Kepala Madrasah<div class="garis">${esc(KEPALA.nama)}</div><small>NIP ${KEPALA.nip}</small></div>
-      <div>Guru Kelas ${esc(k)}<div class="garis">${esc(wali)}</div><small>${(st.guruDetail||{})[st.wali[k]]?.jenis?esc(st.guruDetail[st.wali[k]].jenis+" "+(st.guruDetail[st.wali[k]].nomor||"......................")):"&nbsp;"}</small></div>
+      <div><div class="jabatan">Mengetahui,<br>Kepala Madrasah</div><div class="garis">${esc(KEPALA.nama)}</div><small>NIP ${KEPALA.nip}</small></div>
+      <div><div class="jabatan">Guru Kelas ${esc(k)}</div><div class="garis">${esc(wali)}</div><small>${(st.guruDetail||{})[st.wali[k]]?.jenis?esc(st.guruDetail[st.wali[k]].jenis+" "+(st.guruDetail[st.wali[k]].nomor||"......................")):"&nbsp;"}</small></div>
     </div>
   </div>`;
 }
@@ -1639,7 +1729,7 @@ function halamanGabungan(listKelas){
     ${kopCetak("JADWAL PELAJARAN GABUNGAN")}
     ${blokHari}
     <div class="ttd">
-      <div>Mengetahui,<br>Kepala Madrasah<div class="garis">${esc(KEPALA.nama)}</div><small>NIP ${KEPALA.nip}</small></div>
+      <div><div class="jabatan">Mengetahui,<br>Kepala Madrasah</div><div class="garis">${esc(KEPALA.nama)}</div><small>NIP ${KEPALA.nip}</small></div>
       <div></div>
     </div>
   </div>`;
