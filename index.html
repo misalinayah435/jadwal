@@ -268,10 +268,17 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 .info-kelas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0 12px}
 .info-kelas div{background:#f7f6f1;border-radius:10px;padding:8px 12px;font-size:12px;color:var(--muted)}
 .info-kelas b{display:block;color:#1d2722;font-size:13.5px;margin-top:2px}
-.jadwal-cetak{width:100%;border-collapse:collapse;font-size:12px}
-.jadwal-cetak th{background:var(--pri);color:#fff;padding:9px 6px;font-weight:600;letter-spacing:.3px;border:1px solid var(--pri)}
-.jadwal-cetak td{border:1px solid #d9d5c7;padding:6px 5px;text-align:center;vertical-align:middle;height:44px;font-weight:600;font-size:11.5px;line-height:1.3}
-.jadwal-cetak td.waktu-c{background:#f4f2ea;color:var(--pri);width:118px}
+.tabel-cetak-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.jadwal-cetak{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.jadwal-cetak th{background:var(--pri);color:#fff;padding:9px 6px;font-weight:600;letter-spacing:.3px;border:1px solid var(--pri);text-align:center;vertical-align:middle}
+.jadwal-cetak th.col-waktu,.jadwal-cetak td.waktu-c{width:108px}
+.jadwal-cetak td{border:1px solid #d9d5c7;padding:6px 5px;text-align:center;vertical-align:middle;height:44px;font-weight:600;font-size:11.5px;line-height:1.3;word-wrap:break-word}
+.jadwal-cetak td.waktu-c{background:#f4f2ea;color:var(--pri)}
+.judul-hari{font-family:var(--serif);font-size:13.5px;color:var(--pri);margin:10px 0 4px;font-weight:700;letter-spacing:.3px}
+.jadwal-gabungan{margin-bottom:6px;font-size:9.5px}
+.jadwal-gabungan th{padding:4px 3px;font-size:9.5px}
+.jadwal-gabungan td{height:22px;padding:2px 3px;font-size:8.5px;line-height:1.15}
+.jadwal-gabungan th.col-waktu,.jadwal-gabungan td.waktu-c{width:76px}
 .jadwal-cetak td.waktu-c small{display:block;font-weight:500;color:#6c7670;font-size:10px}
 .jadwal-cetak td.kosong-c{color:#c8c4b6;font-weight:400}
 .k-mapel{background:#eef5f1;color:#17513a}
@@ -326,6 +333,18 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
   .jadwal-cetak td{height:40px}
   .ttd{margin-top:14px}
   .ttd .garis{margin-top:40px}
+  .tabel-cetak-wrap{overflow:visible!important}
+  .jadwal-cetak{min-width:0!important}
+  .page.page-gabungan .kop{padding-bottom:4px;margin-bottom:4px}
+  .page.page-gabungan .kop img{width:42px;height:42px;flex-basis:42px}
+  .page.page-gabungan .kop-teks .judul-besar{font-size:16px}
+  .page.page-gabungan .kop-teks .nama-mi{font-size:10px;margin-top:1px}
+  .page.page-gabungan .kop-teks .thn{font-size:8.5px;margin-top:1px}
+  .page.page-gabungan .judul-hari{font-size:9.5px;margin:5px 0 2px}
+  .page.page-gabungan .jadwal-gabungan td{height:16px;padding:1.5px 2px;font-size:7.5px}
+  .page.page-gabungan .jadwal-gabungan th{padding:2.5px 2px;font-size:8px}
+  .page.page-gabungan .ttd{margin-top:8px;font-size:9px}
+  .page.page-gabungan .ttd .garis{margin-top:24px}
 }
 
 /* ---------- ANIMASI ---------- */
@@ -444,7 +463,10 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
   .toast .ikon{flex-basis:32px;width:32px;height:32px;font-size:15px}
   .toast b{font-size:13px}
   .toast p{font-size:11.5px}
-  .page{padding:12px;border-radius:12px}
+  .page{padding:12px;border-radius:12px;width:100%;max-width:100%;overflow:hidden}
+  .tabel-cetak-wrap{margin:0 -2px;padding-bottom:4px}
+  .jadwal-cetak{min-width:640px}
+  .jadwal-gabungan{min-width:760px}
   .kop{gap:8px}
   .kop img{width:44px;height:44px;flex-basis:44px}
   .kop-teks .judul-besar{font-size:16px}
@@ -717,7 +739,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
           <div class="kartu-head"><div><h2>Cetak Jadwal</h2><p>Pilih kelas pada tab, periksa pratinjau, lalu cetak.</p></div>
             <div class="aksi-head">
               <button class="btn utama" onclick="cetak([aktifCetak])">Cetak kelas <span id="namaCetak"></span></button>
-              <button class="btn only-admin" onclick="cetak(kelasSaya())">Cetak semua kelas</button>
+              <button class="btn only-admin" onclick="cetakGabungan(kelasSaya())">Cetak semua kelas</button>
             </div>
           </div>
           <div class="subtab" id="tabCetak"></div>
@@ -1549,6 +1571,18 @@ function renderCek(){
 }
 
 /* ---------- HALAMAN CETAK ---------- */
+function kopCetak(subjudul){
+  return `<div class="kop">
+      <img src="${LOGO}" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="kop-cadangan">MI</div>
+      <div class="kop-teks">
+        <div class="judul-besar">${esc(subjudul)}</div>
+        <div class="nama-mi">MADRASAH IBTIDAIYAH (MI) AL INAYAH</div>
+        <div class="thn">TAHUN AJARAN ${esc(st.tahun)} &middot; SEMESTER ${esc(st.semester.toUpperCase())}</div>
+      </div>
+      <div class="kop-kanan"></div>
+    </div>`;
+}
 function halamanKelas(k){
   pastikanKelas(k);
   const slots=slotList();
@@ -1562,43 +1596,79 @@ function halamanKelas(k){
     rows+=`</tr>`;
   });
   const wali=st.wali[k]||"......................";
+  const pctHari=(100/HARI.length).toFixed(4);
   return `<div class="page">
-    <div class="kop">
-      <img src="${LOGO}" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-      <div class="kop-cadangan">MI</div>
-      <div class="kop-teks">
-        <div class="judul-besar">JADWAL PELAJARAN</div>
-        <div class="nama-mi">MADRASAH IBTIDAIYAH (MI) AL INAYAH</div>
-        <div class="thn">TAHUN AJARAN ${esc(st.tahun)} &middot; SEMESTER ${esc(st.semester.toUpperCase())}</div>
-      </div>
-      <div class="kop-kanan"></div>
+    ${kopCetak("JADWAL PELAJARAN KELAS "+k)}
+    <div class="tabel-cetak-wrap" style="margin-top:12px">
+      <table class="jadwal-cetak">
+        <colgroup><col style="width:108px">${HARI.map(()=>`<col style="width:calc((100% - 108px) / ${HARI.length})">`).join("")}</colgroup>
+        <thead><tr><th class="col-waktu">Waktu</th>${HARI.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
     </div>
-    <div class="info-kelas">
-      <div>Kelas<b>${esc(k)}</b></div>
-      <div>Wali Kelas<b>${esc(wali)}</b></div>
-    </div>
-    <table class="jadwal-cetak">
-      <thead><tr><th>Waktu</th>${HARI.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
     <div class="ttd">
       <div>Mengetahui,<br>Kepala Madrasah<div class="garis">${esc(KEPALA.nama)}</div><small>NIP ${KEPALA.nip}</small></div>
       <div>Guru Kelas ${esc(k)}<div class="garis">${esc(wali)}</div><small>${(st.guruDetail||{})[st.wali[k]]?.jenis?esc(st.guruDetail[st.wali[k]].jenis+" "+(st.guruDetail[st.wali[k]].nomor||"......................")):"&nbsp;"}</small></div>
     </div>
   </div>`;
 }
+function halamanGabungan(listKelas){
+  const ks=listKelas.filter(Boolean);
+  ks.forEach(k=>pastikanKelas(k));
+  const slots=slotList();
+  const blokHari=HARI.map((hari,x)=>{
+    let rows="";
+    slots.forEach((sl,j)=>{
+      rows+=`<tr><td class="waktu-c">${sl.label}<small>JP ke-${sl.jp}</small></td>`;
+      ks.forEach(k=>{
+        const m=mapelById(cell(k,j,x));
+        rows+= m ? `<td class="${kategori(m)}">${esc(m.nama)}</td>` : `<td class="kosong-c">–</td>`;
+      });
+      rows+=`</tr>`;
+    });
+    return `<div class="judul-hari">Hari ${hari}</div>
+    <div class="tabel-cetak-wrap">
+      <table class="jadwal-cetak jadwal-gabungan">
+        <colgroup><col style="width:76px">${ks.map(()=>`<col style="width:calc((100% - 76px) / ${ks.length})">`).join("")}</colgroup>
+        <thead><tr><th class="col-waktu">Waktu</th>${ks.map(k=>`<th>Kelas ${esc(k)}</th>`).join("")}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  }).join("");
+  return `<div class="page page-gabungan">
+    ${kopCetak("JADWAL PELAJARAN GABUNGAN")}
+    ${blokHari}
+    <div class="ttd">
+      <div>Mengetahui,<br>Kepala Madrasah<div class="garis">${esc(KEPALA.nama)}</div><small>NIP ${KEPALA.nip}</small></div>
+      <div></div>
+    </div>
+  </div>`;
+}
 function renderCetak(){
   const ks=kelasSaya();
-  if (!ks.includes(aktifCetak)) aktifCetak=ks[0]||"";
-  document.getElementById("namaCetak").textContent=aktifCetak;
-  document.getElementById("tabCetak").innerHTML=ks.map(k=>`<button class="${k===aktifCetak?"aktif":""}" onclick="pilihCetak('${k}')">Kelas ${k}</button>`).join("");
-  document.getElementById("pratinjau").innerHTML=aktifCetak?halamanKelas(aktifCetak):`<div class="kosong-besar">Belum ada kelas yang dapat dicetak.</div>`;
+  if (aktifCetak!=="__GABUNGAN__" && !ks.includes(aktifCetak)) aktifCetak=ks[0]||"";
+  document.getElementById("namaCetak").textContent=aktifCetak==="__GABUNGAN__"?"Gabungan":aktifCetak;
+  let tabs=ks.map(k=>`<button class="${k===aktifCetak?"aktif":""}" onclick="pilihCetak('${k}')">Kelas ${k}</button>`).join("");
+  if (adalahAdmin() && ks.length>1){
+    tabs+=`<button class="${aktifCetak==="__GABUNGAN__"?"aktif":""}" onclick="pilihCetak('__GABUNGAN__')">Gabungan (1 Halaman)</button>`;
+  }
+  document.getElementById("tabCetak").innerHTML=tabs;
+  document.getElementById("pratinjau").innerHTML=aktifCetak==="__GABUNGAN__"
+    ? halamanGabungan(ks)
+    : (aktifCetak?halamanKelas(aktifCetak):`<div class="kosong-besar">Belum ada kelas yang dapat dicetak.</div>`);
 }
 function pilihCetak(k){ aktifCetak=k; renderCetak(); }
 function cetak(list){
   const ks=list.filter(Boolean);
   if (!ks.length) return;
+  if (ks.length===1 && ks[0]==="__GABUNGAN__"){ cetakGabungan(kelasSaya()); return; }
   document.getElementById("print-area").innerHTML=ks.map(halamanKelas).join("");
+  window.print();
+}
+function cetakGabungan(list){
+  const ks=list.filter(Boolean);
+  if (!ks.length) return;
+  document.getElementById("print-area").innerHTML=halamanGabungan(ks);
   window.print();
 }
 
