@@ -33,23 +33,16 @@ input,select{font:inherit}
 .hidden{display:none!important}
 
 /* ---------- LOGIN ---------- */
-.login{
-  position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
-  background:radial-gradient(900px 600px at 15% 10%,rgba(47,125,94,.55),transparent 60%),
-             radial-gradient(800px 500px at 90% 90%,rgba(194,154,75,.35),transparent 60%),
-             linear-gradient(160deg,var(--pri-dark),var(--pri));
-  overflow:auto;
-}
+.login{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(900px 600px at 15% 10%,rgba(47,125,94,.55),transparent 60%),radial-gradient(800px 500px at 90% 90%,rgba(194,154,75,.35),transparent 60%),linear-gradient(160deg,var(--pri-dark),var(--pri));overflow:auto}
 .login.keluar{animation:fade .5s ease reverse both;pointer-events:none}
 .login-kartu{width:min(440px,100%);background:#fff;border-radius:24px;padding:34px 30px 30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45);animation:naik .7s cubic-bezier(.2,.7,.2,1) both}
 .login-head{text-align:center;margin-bottom:24px}
 .login-head img{width:76px;height:76px;object-fit:contain;animation:muncul .8s ease both}
-.login-head .logo-cadangan-besar{display:none;width:76px;height:76px;border-radius:50%;margin:0 auto;background:var(--hijaubg);place-items:center;font-family:var(--serif);font-weight:700;color:var(--pri);font-size:22px}
+.logo-cadangan-besar{display:none;width:76px;height:76px;border-radius:50%;margin:0 auto;background:var(--hijaubg);place-items:center;font-family:var(--serif);font-weight:700;color:var(--pri);font-size:22px}
 .login-head h1{font-size:23px;color:var(--pri);margin-top:12px}
 .login-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
 .login-label{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 7px;display:block}
-
-/* dropdown kustom */
 .dd{position:relative}
 .dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid var(--garis);border-radius:13px;background:#fff;color:var(--teks);font-weight:500;text-align:left;transition:border-color .2s,box-shadow .2s}
 .dd-btn:focus,.dd.buka .dd-btn{outline:none;border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12)}
@@ -74,12 +67,7 @@ input,select{font:inherit}
 
 /* ---------- LAYOUT ---------- */
 .app{display:flex;min-height:100vh}
-.side{
-  width:260px;flex:0 0 260px;height:100vh;position:sticky;top:0;
-  background:linear-gradient(180deg,var(--pri) 0%,var(--pri-dark) 100%);
-  color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:5px;overflow:hidden;
-  transition:width .35s cubic-bezier(.2,.7,.2,1),flex-basis .35s cubic-bezier(.2,.7,.2,1);
-}
+.side{width:260px;flex:0 0 260px;height:100vh;position:sticky;top:0;background:linear-gradient(180deg,var(--pri) 0%,var(--pri-dark) 100%);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:5px;overflow:hidden;transition:width .35s cubic-bezier(.2,.7,.2,1),flex-basis .35s cubic-bezier(.2,.7,.2,1)}
 .app.mini .side{width:80px;flex-basis:80px}
 .brand{display:flex;align-items:center;gap:12px;padding:6px 8px 22px;white-space:nowrap}
 .logo-img{flex:0 0 42px;width:42px;height:42px;border-radius:12px;object-fit:contain;background:#fff;padding:3px}
@@ -107,6 +95,7 @@ input,select{font:inherit}
 .sesi-kartu small{opacity:.7;font-size:11px}
 .app.mini .sesi-kartu .teks{display:none}
 .app.mini .sesi-kartu{justify-content:center;padding:8px 0}
+.backdrop-menu{display:none}
 
 .konten{flex:1;min-width:0;display:flex;flex-direction:column}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:26px 36px 18px;animation:turun .5s ease both}
@@ -117,6 +106,9 @@ input,select{font:inherit}
 main{padding:4px 36px 60px;max-width:1440px;width:100%}
 section{display:none}
 section.aktif{display:block;animation:fade .45s ease both}
+
+/* ---------- BOTTOM NAV (mobile) ---------- */
+.bottom-nav{display:none}
 
 /* ---------- CARD ---------- */
 .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:var(--shadow);animation:naik .55s cubic-bezier(.2,.7,.2,1) both}
@@ -167,17 +159,21 @@ section.aktif{display:block;animation:fade .45s ease both}
 .btn-ikon.hapus:hover{color:var(--merah);background:var(--merahbg);border-color:#efc3bc}
 .btn-ikon .ic{width:15px;height:15px;flex-basis:15px}
 
-/* ---------- SUBTAB ---------- */
+/* ---------- SUBTAB / SEGMEN ---------- */
 .subtab{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--garis);padding:5px;border-radius:13px;flex-wrap:wrap;margin-bottom:20px;box-shadow:var(--shadow);max-width:100%}
 .subtab button{border:none;background:transparent;padding:9px 14px;border-radius:9px;color:var(--muted);font-weight:600;font-size:13px;transition:background .25s,color .25s;white-space:nowrap}
 .subtab button:hover{color:var(--pri)}
 .subtab button.aktif{background:var(--pri);color:#fff}
+.segmen{display:flex;background:#f3f1ea;border-radius:11px;padding:4px;margin-bottom:14px}
+.segmen button{flex:1;border:none;background:transparent;padding:8px;border-radius:8px;font-weight:600;color:var(--muted);font-size:13px}
+.segmen button.aktif{background:#fff;color:var(--pri);box-shadow:0 4px 10px -6px rgba(0,0,0,.25)}
 .pane{display:none}
 .pane.aktif{display:block;animation:naik .45s ease both}
 
 /* ---------- FORM ---------- */
 .form-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:end}
 .form-3{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;align-items:end}
+.field{margin-bottom:12px}
 .field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
 .field .opsional{font-weight:400;color:#9aa39e}
 .field input,.field select,input.sel,select.sel{width:100%;padding:10px 12px;border:1px solid var(--garis);border-radius:10px;background:#fff;color:var(--teks);outline:none;transition:border-color .2s,box-shadow .2s}
@@ -227,7 +223,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 .info.ok{background:var(--hijaubg);color:var(--hijau)}
 .kosong-besar{padding:40px 20px;text-align:center;color:var(--muted)}
 
-/* ---------- CHIPS ---------- */
+/* ---------- GURU ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .guru-kartu{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--garis);border-radius:14px;background:#fff;min-width:250px;flex:1 1 250px;max-width:100%;animation:muncul .35s ease both}
 .guru-kartu .dd-avatar{width:40px;height:40px;flex-basis:40px}
@@ -235,6 +231,8 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 .guru-kartu b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guru-kartu small{color:var(--muted);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kosong-teks{color:var(--muted);font-style:italic}
+.jtm-info{font-size:12.5px;color:var(--muted);margin:-4px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jtm-info b{color:var(--pri);font-size:14px}
 
 /* ---------- JAM ---------- */
 .jam-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -279,11 +277,11 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 .catatan-cetak{margin-top:12px;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* ---------- TOAST ---------- */
-.toast{position:fixed;left:50%;top:50%;z-index:300;width:min(440px,calc(100vw - 40px));display:flex;gap:14px;align-items:flex-start;padding:20px 22px 24px;border-radius:20px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);border:1px solid var(--garis);overflow:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.2,.3,1)}
+.toast{position:fixed;left:50%;top:50%;z-index:300;width:min(420px,calc(100vw - 40px));display:flex;gap:14px;align-items:flex-start;padding:18px 20px 22px;border-radius:20px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);border:1px solid var(--garis);overflow:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.2,.3,1)}
 .toast.tampil{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
-.toast .ikon{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:700;color:#fff;background:var(--hijau)}
-.toast b{display:block;font-size:15.5px;margin-bottom:4px;font-family:var(--serif);font-weight:600}
-.toast p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.toast .ikon{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:700;color:#fff;background:var(--hijau)}
+.toast b{display:block;font-size:15px;margin-bottom:4px;font-family:var(--serif);font-weight:600}
+.toast p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
 .toast .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--hijau);animation:susut linear forwards}
 .toast.bentrok{border-color:#efc3bc}
 .toast.bentrok .ikon,.toast.bentrok .bar{background:var(--merah)}
@@ -295,14 +293,13 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 /* ---------- MODAL ---------- */
 .modal{position:fixed;inset:0;z-index:250;display:none;align-items:center;justify-content:center;background:rgba(15,30,24,.38);backdrop-filter:blur(4px);padding:20px}
 .modal.buka{display:flex;animation:fade .25s ease both}
-.modal .kotak{width:min(480px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45);animation:muncul .35s cubic-bezier(.2,1.1,.3,1) both}
-.modal h3{font-size:20px;color:var(--pri);margin-bottom:4px}
-.modal .sub-modal{color:var(--muted);font-size:12.5px;margin-bottom:18px}
+.modal .kotak{width:min(480px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45);animation:muncul .35s cubic-bezier(.2,1.1,.3,1) both}
+.modal h3{font-size:19px;color:var(--pri);margin-bottom:4px}
+.modal .sub-modal{color:var(--muted);font-size:12.5px;margin-bottom:16px}
 .modal p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
-.modal .aksi{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}
+.modal .aksi{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
 .modal .aksi .kiri{margin-right:auto}
-.modal .info-guru{margin-top:12px;font-size:12.5px;color:var(--muted);min-height:18px}
-.modal .blok-baru{margin-top:16px;padding:16px;border-radius:14px;background:#f8f7f2;border:1px dashed #cfc9b6;display:grid;gap:12px}
+.modal .panel-mode{padding:16px;border-radius:14px;background:#f8f7f2;border:1px solid #ebe6d6;margin-top:4px}
 
 /* ---------- PRINT ---------- */
 #print-area{display:none}
@@ -338,50 +335,113 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
   .form-3{grid-template-columns:1fr 1fr}
 }
 
-/* ---------- RESPONSIF: MOBILE ---------- */
+/* ---------- MOBILE ---------- */
 @media (max-width:760px){
-  .side{
-    position:fixed;left:0;right:0;bottom:0;top:auto;width:100%!important;height:auto;flex:none;
-    flex-direction:row;align-items:center;justify-content:space-around;gap:0;
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-    border-radius:20px 20px 0 0;box-shadow:0 -12px 30px -12px rgba(0,0,0,.35);z-index:120;
-  }
-  .brand,.menu-label,.ciut-btn,.cadangan-btn,.sesi-kartu .teks{display:none!important}
-  .side-bawah{flex-direction:row;border:none;padding:0;margin:0;gap:0;align-items:center}
-  .sesi-kartu{margin:0;padding:4px;background:transparent}
-  .menu-item{flex-direction:column;width:auto;padding:6px 8px;gap:3px;font-size:10px;min-width:58px}
-  .menu-item span{opacity:1!important;width:auto!important;font-size:10px;overflow:visible}
-  .menu-item.aktif::before{display:none}
-  .menu-item.aktif{background:rgba(255,255,255,.18)}
-  .app.mini .menu-item{justify-content:center;padding:6px 8px;gap:3px}
-  .app.mini .menu-item span{opacity:1;width:auto}
-  .konten{margin-left:0;padding-bottom:96px}
-  .topbar{padding:18px 16px 12px}
-  .topbar h1{font-size:22px}
-  .tema{width:100%}
-  .tema select{flex:1}
-  main{padding:0 14px 20px}
-  .kartu{padding:18px 16px;border-radius:16px}
-  .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .stat{padding:14px;flex-direction:column;align-items:flex-start;gap:10px}
-  .stat .angka{font-size:22px}
-  .total-progres .besar{font-size:34px}
+  /* sidebar jadi laci menu (dibuka dari tombol garis tiga) */
+  .side{position:fixed;top:0;left:0;bottom:0;height:100vh;width:272px!important;flex:none;z-index:180;
+    transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:20px 0 40px -20px rgba(0,0,0,.4);padding:18px 12px}
+  .side.buka{transform:none}
+  .app.mini .side{width:272px!important}
+  .app.mini .brand-teks,.app.mini .menu-item span{opacity:1!important;width:auto!important}
+  .app.mini .brand{justify-content:flex-start;padding-left:8px}
+  .app.mini .menu-item{justify-content:flex-start;padding:11px 14px;gap:13px}
+  .app.mini .sesi-kartu .teks{display:block}
+  .app.mini .sesi-kartu{justify-content:flex-start;padding:10px 12px}
+  .ciut-btn{display:none!important}
+  .brand{padding:4px 6px 16px}
+  .backdrop-menu{display:block;position:fixed;inset:0;background:rgba(10,20,16,.4);z-index:170;opacity:0;pointer-events:none;transition:opacity .3s}
+  .backdrop-menu.tampil{opacity:1;pointer-events:auto}
+  .menu-item{padding:10px 12px;font-size:13px}
+
+  /* bottom navigation tetap di bawah */
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:160;display:flex;align-items:flex-end;justify-content:space-around;
+    padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+    border-top:1px solid var(--garis);box-shadow:0 -8px 22px -14px rgba(0,0,0,.25)}
+  .bn{flex:1;max-width:72px;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:transparent;color:var(--muted);padding:4px 0 2px;font-size:10px;font-weight:600;letter-spacing:.1px;-webkit-tap-highlight-color:transparent}
+  .bn .pill{width:44px;height:28px;border-radius:999px;display:grid;place-items:center;transition:background .25s,color .25s,transform .25s}
+  .bn .pill .ic{width:19px;height:19px;flex-basis:19px}
+  .bn.aktif{color:var(--pri)}
+  .bn.aktif .pill{background:var(--hijaubg);color:var(--pri)}
+  .bn:active .pill{transform:scale(.92)}
+  .bn-pusat .pill{width:50px;height:38px;border-radius:14px;margin-top:-18px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 10px 20px -8px var(--pri)}
+  .bn-pusat.aktif{color:var(--pri)}
+  .bn-pusat.aktif .pill{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+  .bn-pusat .lbl{margin-top:-2px}
+
+  .konten{margin-left:0;padding-bottom:84px}
+  .topbar{padding:14px 14px 8px;gap:8px;align-items:flex-start}
+  .topbar h1{font-size:19px}
+  .topbar .sub{font-size:11px;margin-top:2px}
+  .tema{width:100%;font-size:11.5px}
+  .tema select{flex:1;padding:6px 10px;font-size:12px}
+  main{padding:0 12px 16px}
+  .kartu{padding:14px;border-radius:14px;margin-bottom:14px}
+  .kartu-head{margin-bottom:12px;gap:8px}
+  .kartu-head h2{font-size:16px}
+  .kartu-head p{font-size:11.5px}
+  .ikon-bulat{width:32px;height:32px;flex-basis:32px;border-radius:10px}
+  .stats{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .stat{padding:12px;gap:8px;flex-direction:column;align-items:flex-start;border-radius:14px}
+  .stat .angka{font-size:19px}
+  .stat .label{font-size:11px;margin-top:3px}
+  .stat .ikon-bulat{width:30px;height:30px;flex-basis:30px}
+  .total-progres{gap:12px}
+  .total-progres .besar{font-size:30px}
+  .kelas-cards{grid-template-columns:1fr 1fr;gap:8px}
+  .kcard{padding:12px;border-radius:14px}
+  .kcard .kelas{font-size:16px}
+  .kcard .wali{font-size:10.5px;min-height:0}
+  .kcard .angka-prog{font-size:11px;margin-top:10px}
+  .chip-status{font-size:9.5px;padding:3px 7px}
+  .kcard-head{flex-direction:column;gap:6px}
+  .kelas-grid{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .kelas-btn{padding:7px 12px;font-size:12px;border-radius:10px;white-space:nowrap}
+  .titik{margin-left:6px;width:6px;height:6px}
+  .btn{padding:7px 12px;font-size:12px;border-radius:10px}
+  .btn.kecil{padding:6px 10px;font-size:11px}
+  .aksi-head{width:100%;gap:6px}
+  .aksi-head .btn{flex:1;justify-content:center;padding:7px 8px}
+  .subtab{display:flex;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:4px;margin-bottom:14px}
+  .subtab button{padding:7px 11px;font-size:11.5px}
   .form-grid,.form-3,.jtm-row{grid-template-columns:1fr}
   .form-grid>*,.form-3>*{width:100%}
-  .kelas-cards{grid-template-columns:1fr 1fr;gap:10px}
-  .kcard{padding:14px}
-  .kcard .kelas{font-size:18px}
-  .kcard .wali{font-size:11px}
-  .info-kelas{grid-template-columns:1fr}
-  .subtab{display:flex;width:100%;overflow-x:auto;flex-wrap:nowrap}
-  .modal .kotak{padding:20px}
-  .aksi-head{width:100%}
-  .aksi-head .btn{flex:1;justify-content:center}
-  .page{padding:16px 14px}
-  .kop{gap:10px}
-  .kop img{width:50px;height:50px;flex-basis:50px}
-  .kop-teks .nama{font-size:17px}
+  .field label{font-size:11.5px}
+  .field input,.field select{padding:9px 10px;font-size:13px}
+  .info{padding:9px 12px;font-size:11.5px;margin-bottom:12px}
+  .catatan{font-size:11px}
+  table{font-size:12px}
+  th,td{padding:7px 8px}
+  thead th{font-size:11px}
+  td.sel-cell{min-width:128px;height:64px}
+  .sel-nama{font-size:11.5px}
+  .sel-guru{font-size:10px}
+  .sel-isi{padding-right:30px}
+  .sel-aksi{right:4px;gap:3px}
+  .btn-ikon{width:26px;height:26px;flex-basis:26px}
+  td.waktu{width:88px;font-size:10.5px;padding:6px}
+  td.waktu small{font-size:9.5px}
+  .guru-kartu{min-width:0;flex:1 1 100%;padding:10px}
+  .modal .kotak{padding:18px;border-radius:16px}
+  .modal h3{font-size:16px}
+  .modal .sub-modal{font-size:11.5px}
+  .modal .aksi .btn{flex:1;justify-content:center}
+  .modal .aksi .kiri{margin-right:0;flex:1 1 100%}
+  .toast{padding:14px 16px 18px;gap:10px;border-radius:16px}
+  .toast .ikon{flex-basis:32px;width:32px;height:32px;font-size:15px}
+  .toast b{font-size:13px}
+  .toast p{font-size:11.5px}
+  .page{padding:12px;border-radius:12px}
+  .kop{gap:8px}
+  .kop img{width:44px;height:44px;flex-basis:44px}
+  .kop-teks .nama{font-size:15px}
+  .kop-teks .judul{font-size:10px}
   .kop-kanan{display:none}
+  .info-kelas{grid-template-columns:1fr}
+  .login-kartu{padding:24px 20px 22px;border-radius:20px}
+  .login-head img{width:60px;height:60px}
+  .login-head h1{font-size:19px}
+  .login-foot{font-size:10.5px}
+  .jam-preview span{padding:6px 9px;font-size:11px}
 }
 </style>
 </head>
@@ -416,7 +476,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 <!-- ============ APLIKASI ============ -->
 <div class="app hidden" id="app">
 
-  <aside class="side">
+  <aside class="side" id="sidebar">
     <div class="brand">
       <img class="logo-img" src="https://pip.misalinayah.sch.id/logomi.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
       <div class="logo-cadangan">AI</div>
@@ -424,43 +484,44 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
     </div>
 
     <div class="menu-label">Menu</div>
-    <button class="menu-item aktif" data-menu="dashboard" onclick="pindahMenu('dashboard')" title="Dashboard">
+    <button class="menu-item aktif" data-menu="dashboard" onclick="pindahMenu('dashboard')">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" opacity=".35"/><path d="M12 3a9 9 0 0 1 9 9"/><path d="M12 12l4-2"/></svg>
       <span>Dashboard</span>
     </button>
-    <button class="menu-item" data-menu="input" onclick="pindahMenu('input')" title="Input Jadwal">
+    <button class="menu-item" data-menu="input" onclick="pindahMenu('input')">
       <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 13h2M14 13h2M8 17h2"/></svg>
       <span>Input Jadwal</span>
     </button>
-    <button class="menu-item only-admin" data-menu="pengaturan" onclick="pindahMenu('pengaturan')" title="Pengaturan">
+    <button class="menu-item only-admin" data-menu="pengaturan" onclick="pindahMenu('pengaturan')">
       <svg class="ic" viewBox="0 0 24 24"><path d="M4 21v-6M4 11V3M12 21v-10M12 7V3M20 21v-4M20 13V3M2 15h4M10 7h4M18 17h4"/></svg>
       <span>Pengaturan</span>
     </button>
-    <button class="menu-item only-admin" data-menu="cek" onclick="pindahMenu('cek')" title="Cek Bentrok & JTM">
+    <button class="menu-item only-admin" data-menu="cek" onclick="pindahMenu('cek')">
       <svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>Cek Bentrok &amp; JTM</span>
     </button>
-    <button class="menu-item" data-menu="cetak" onclick="pindahMenu('cetak')" title="Cetak">
+    <button class="menu-item" data-menu="cetak" onclick="pindahMenu('cetak')">
       <svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
       <span>Cetak</span>
     </button>
 
     <div class="side-bawah">
       <div class="sesi-kartu" id="sesiKartu"></div>
-      <button class="menu-item cadangan-btn" onclick="exportJSON()" title="Simpan cadangan">
+      <button class="menu-item" onclick="exportJSON()">
         <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
         <span>Simpan cadangan</span>
       </button>
-      <button class="menu-item ciut-btn" onclick="toggleSidebar()" title="Ciutkan / buka menu">
+      <button class="menu-item ciut-btn" onclick="toggleSidebar()">
         <svg class="ic" viewBox="0 0 24 24" id="ikonCiut"><path d="M15 18l-6-6 6-6"/></svg>
         <span>Ciutkan menu</span>
       </button>
-      <button class="menu-item" onclick="keluar()" title="Keluar">
+      <button class="menu-item" onclick="keluar()">
         <svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
         <span>Keluar</span>
       </button>
     </div>
   </aside>
+  <div class="backdrop-menu" id="backdropMenu" onclick="tutupMenu()"></div>
 
   <div class="konten">
     <div class="topbar">
@@ -481,19 +542,19 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 
     <main>
 
-      <!-- ========== DASHBOARD ========== -->
+      <!-- DASHBOARD -->
       <section id="menu-dashboard" class="aktif">
         <div class="stats" id="statistik"></div>
         <div class="kartu">
           <div class="kartu-head">
-            <div style="display:flex;gap:14px;align-items:center">
+            <div style="display:flex;gap:12px;align-items:center">
               <div class="ikon-bulat"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" opacity=".35"/><path d="M12 3a9 9 0 0 1 9 9"/></svg></div>
               <div><h2 id="judulProgres">Progres Pengisian Jadwal</h2><p id="subProgres">Jumlah JTM yang sudah terisi dibanding target KMA.</p></div>
             </div>
           </div>
           <div class="total-progres">
             <div class="besar" id="besarPersen">0%</div>
-            <div style="flex:1;min-width:220px"><div class="prog" style="height:12px"><span id="progTotal" style="--w:0%"></span></div>
+            <div style="flex:1;min-width:200px"><div class="prog" style="height:11px"><span id="progTotal" style="--w:0%"></span></div>
               <div class="catatan" id="teksTotal" style="margin-top:10px"></div></div>
           </div>
         </div>
@@ -503,7 +564,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
         </div>
       </section>
 
-      <!-- ========== INPUT JADWAL ========== -->
+      <!-- INPUT JADWAL -->
       <section id="menu-input">
         <div class="kartu">
           <div class="kartu-head"><div><h2>Pilih Kelas</h2><p id="subPilihKelas">Titik hijau berarti JTM sudah sesuai. Titik kuning berarti masih ada yang kurang.</p></div></div>
@@ -523,7 +584,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
         </div>
       </section>
 
-      <!-- ========== PENGATURAN (ADMIN) ========== -->
+      <!-- PENGATURAN (ADMIN) -->
       <section id="menu-pengaturan">
         <div class="subtab" id="subtab">
           <button class="aktif" data-sub="jtm" onclick="pindahSub('jtm')">JTM Mapel</button>
@@ -558,7 +619,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
               <div class="field"><label>JTM Kls 5</label><input id="fJ4" type="number" min="0" max="12" value="0"></div>
               <div class="field"><label>JTM Kls 6</label><input id="fJ5" type="number" min="0" max="12" value="0"></div>
             </div>
-            <div style="margin-top:20px"><button class="btn utama" onclick="tambahMapel()">Tambahkan mapel</button></div>
+            <div style="margin-top:18px"><button class="btn utama" onclick="tambahMapel()">Tambahkan mapel</button></div>
           </div>
         </div>
 
@@ -569,13 +630,13 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
               <div class="field"><label for="fGuru">Nama guru (lengkap dengan gelar) <span class="opsional">*wajib</span></label>
                 <input id="fGuru" type="text" placeholder="contoh: Sidik Irawan, S.Pd." autocomplete="off"></div>
               <div class="field"><label for="fWali">Wali kelas <span class="opsional">(opsional)</span></label>
-                <select id="fWali"><option value="">— bukan wali kelas —</option>${""}</select></div>
+                <select id="fWali"></select></div>
               <div class="field"><label for="fJenisId">Jenis identitas <span class="opsional">(opsional)</span></label>
                 <select id="fJenisId"><option value="">— pilih —</option><option>NIP</option><option>NUPTK</option><option>NPK</option><option>PEGID</option></select></div>
               <div class="field"><label for="fNomor">Nomor identitas <span class="opsional">(opsional)</span></label>
                 <input id="fNomor" type="text" inputmode="numeric" placeholder="contoh: 197004182005012004"></div>
             </div>
-            <div style="margin-top:18px"><button class="btn utama" onclick="tambahGuru()">Tambahkan guru</button></div>
+            <div style="margin-top:16px"><button class="btn utama" onclick="tambahGuru()">Tambahkan guru</button></div>
           </div>
           <div class="kartu">
             <div class="kartu-head"><div><h2>Daftar Guru</h2><p>Guru yang terdaftar dapat masuk melalui halaman login.</p></div></div>
@@ -585,7 +646,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
 
         <div class="pane" id="pane-pengampu">
           <div class="kartu">
-            <div class="kartu-head"><div><h2>Pengampu per Kelas</h2><p>Pilih kelas, lalu tentukan wali kelas dan guru pengampu setiap mata pelajaran.</p></div></div>
+            <div class="kartu-head"><div><h2>Pengampu per Kelas</h2><p>Pilih guru per mapel. Tombol <b>Salin ke semua kelas</b> menerapkan guru yang sama ke seluruh kelas, dan tetap bisa diubah per kelas.</p></div></div>
             <div class="subtab" id="tabPengampu"></div>
             <div id="isiPengampu"></div>
           </div>
@@ -604,7 +665,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
         </div>
       </section>
 
-      <!-- ========== CEK (ADMIN) ========== -->
+      <!-- CEK (ADMIN) -->
       <section id="menu-cek">
         <div class="kartu">
           <div class="kartu-head"><div><h2>Cek Bentrok Guru</h2></div></div>
@@ -616,7 +677,7 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
         </div>
       </section>
 
-      <!-- ========== CETAK ========== -->
+      <!-- CETAK -->
       <section id="menu-cetak">
         <div class="kartu">
           <div class="kartu-head"><div><h2>Cetak Jadwal</h2><p>Pilih kelas pada tab, periksa pratinjau, lalu cetak.</p></div>
@@ -634,12 +695,40 @@ input.num:focus{border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,125,94,.12
   </div>
 </div>
 
+<!-- BOTTOM NAVIGATION (mobile): Input | Cetak | Dashboard (tengah) | Pengaturan/Keluar | Menu -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bn" data-bn="input" onclick="pindahMenu('input')">
+    <span class="pill"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
+    <span class="lbl">Jadwal</span>
+  </button>
+  <button class="bn" data-bn="cetak" onclick="pindahMenu('cetak')">
+    <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></span>
+    <span class="lbl">Cetak</span>
+  </button>
+  <button class="bn bn-pusat" data-bn="dashboard" onclick="pindahMenu('dashboard')">
+    <span class="pill"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" opacity=".45"/><path d="M12 3a9 9 0 0 1 9 9"/><path d="M12 12l4-2"/></svg></span>
+    <span class="lbl">Dashboard</span>
+  </button>
+  <button class="bn only-admin" data-bn="pengaturan" onclick="pindahMenu('pengaturan')">
+    <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21v-6M4 11V3M12 21v-10M12 7V3M20 21v-4M20 13V3M2 15h4M10 7h4M18 17h4"/></svg></span>
+    <span class="lbl">Pengaturan</span>
+  </button>
+  <button class="bn only-guru" onclick="keluar()">
+    <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></span>
+    <span class="lbl">Keluar</span>
+  </button>
+  <button class="bn" id="btnMenu" onclick="bukaMenu()">
+    <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+    <span class="lbl">Menu</span>
+  </button>
+</nav>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" onclick="if(event.target===this)tutupModal()"></div>
 <div id="print-area"></div>
 
 <script>
-const KEY = "jadwal-mis-al-inayah-v5";
+const KEY = "jadwal-mis-al-inayah-v6";
 const LOGO = "https://pip.misalinayah.sch.id/logomi.png";
 const PIN_ADMIN = "60706767";
 const KEPALA = {nama:"KARTINI, S.Pd.I.", nip:"197004182005012004"};
@@ -658,9 +747,9 @@ const IC = {
   tambah:'<path d="M12 5v14M5 12h14"/>',
   silang:'<path d="M18 6L6 18M6 6l12 12"/>',
   gembok:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-  orang:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+  salin:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
 };
-function ic(n, cls=""){ return `<svg class="ic ${cls}" viewBox="0 0 24 24">${IC[n]}</svg>`; }
+function ic(n,cls=""){ return `<svg class="ic ${cls}" viewBox="0 0 24 24">${IC[n]}</svg>`; }
 
 /* ---------- DATA AWAL ---------- */
 const DEF = [
@@ -696,45 +785,33 @@ const CONTOH_6B = [
   ["Bahasa Indonesia","Mulok: Bahasa Sunda","Bahasa Inggris","Seni Rupa","",""],
   ["Sholat Zuhur","Sholat Zuhur","Sholat Zuhur","Sholat Zuhur","",""]
 ];
-
 function bangunAwal(){
   const mapel = DEF.map((d,i)=>({id:"m"+i, nama:d[0], jtm:[...d[1]], kegiatan:!!d[2]}));
   const idBy = Object.fromEntries(mapel.map(m=>[m.nama,m.id]));
-  const pengampu = {};
   const namaWali = "Sidik Irawan, S.Pd.";
   return {
-    mapel,
-    guru: [namaWali],
-    guruDetail: {[namaWali]:{jenis:"", nomor:""}},
-    pengampu,
-    wali: {"6B": namaWali},
-    jadwal: {"6B": CONTOH_6B.map(r=>r.map(n=>n?(idBy[n]||""):""))},
-    jam: {mulai:"07:10", menit:35, jumlah:9},
-    tema: "hijau", nextId: DEF.length
+    mapel, guru:[namaWali], guruDetail:{[namaWali]:{jenis:"",nomor:""}},
+    pengampu:{}, wali:{"6B":namaWali},
+    jadwal:{"6B": CONTOH_6B.map(r=>r.map(n=>n?(idBy[n]||""):""))},
+    jam:{mulai:"07:10",menit:35,jumlah:9}, tema:"hijau", nextId:DEF.length
   };
 }
 function muatData(){
-  try{
-    const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.mapel && s.jam) return s;
-  }catch(e){}
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.mapel && s.jam) return s; }catch(e){}
   return bangunAwal();
 }
 let st = muatData();
 let sesi = null;
 try{ sesi = JSON.parse(localStorage.getItem(KEY+"-sesi")); }catch(e){}
 let aktifKelas = "", aktifMenu = "dashboard", aktifSub = "jtm", aktifPengampu = "6B", aktifCetak = "6B";
-let loginPilih = null;
-let animasiFlag = true;
+let loginPilih = null, animasiFlag = true;
 
 function simpan(){ localStorage.setItem(KEY, JSON.stringify(st)); }
-function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function inisial(nama){
-  return nama.replace(/,.*$/,"").split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join("").toUpperCase();
-}
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function inisial(nama){ return nama.replace(/,.*$/,"").split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join("").toUpperCase(); }
 
 /* ---------- SESI & HAK AKSES ---------- */
-function adalahAdmin(){ return sesi && sesi.tipe==="admin"; }
+function adalahAdmin(){ return !!(sesi && sesi.tipe==="admin"); }
 function kelasSaya(){ return adalahAdmin() ? KELAS : KELAS.filter(k=>st.wali[k]===sesi.nama); }
 function menuDiizinkan(m){ return adalahAdmin() || MENU_GURU.includes(m); }
 
@@ -743,11 +820,8 @@ function pad(n){ return String(n).padStart(2,"0"); }
 function fmtMenit(t){ return pad(Math.floor(t/60)%24)+":"+pad(t%60); }
 function slotList(){
   const [hh,mm] = (st.jam.mulai||"07:00").split(":").map(Number);
-  let t = hh*60+mm; const out = [];
-  for (let i=0;i<st.jam.jumlah;i++){
-    out.push({jp:i+1, label: fmtMenit(t)+"–"+fmtMenit(t+st.jam.menit)});
-    t += st.jam.menit;
-  }
+  let t = hh*60+mm; const out=[];
+  for (let i=0;i<st.jam.jumlah;i++){ out.push({jp:i+1, label:fmtMenit(t)+"–"+fmtMenit(t+st.jam.menit)}); t+=st.jam.menit; }
   return out;
 }
 function NJAM(){ return st.jam.jumlah; }
@@ -759,11 +833,7 @@ function guruOf(id,k){ return (st.pengampu[id] && st.pengampu[id][k]) || ""; }
 function gradeOf(k){ return parseInt(k,10); }
 function targetOf(m,k){ return m.kegiatan ? 0 : (m.jtm[gradeOf(k)-1] || 0); }
 function mapelJTM(){ return st.mapel.filter(m=>!m.kegiatan); }
-function terisi(k,id){
-  let n=0;
-  for (let j=0;j<NJAM();j++) for (let h=0;h<HARI.length;h++) if (cell(k,j,h)===id) n++;
-  return n;
-}
+function terisi(k,id){ let n=0; for (let j=0;j<NJAM();j++) for (let h=0;h<HARI.length;h++) if (cell(k,j,h)===id) n++; return n; }
 function progKelas(k){
   const tg = mapelJTM().reduce((s,m)=>s+targetOf(m,k),0);
   const t  = mapelJTM().reduce((s,m)=>s+Math.min(terisi(k,m.id),targetOf(m,k)),0);
@@ -777,14 +847,31 @@ function kategori(m){
   if (n.includes("zuhur")) return "k-zuhur";
   if (n.includes("ekstra")) return "k-ekstra";
   if (m.kegiatan) return "k-upacara";
-  if (n.includes("mulok") || n.includes("tahsin") || n.includes("sunda")) return "k-mulok";
+  if (n.includes("mulok")||n.includes("tahsin")||n.includes("sunda")) return "k-mulok";
   return "k-mapel";
 }
 function pastikanKelas(k){
-  if (!st.jadwal[k]) st.jadwal[k] = [];
+  if (!st.jadwal[k]) st.jadwal[k]=[];
   while (st.jadwal[k].length < NJAM()) st.jadwal[k].push(Array(HARI.length).fill(""));
 }
-
+function cekBentrok(){
+  const peta={};
+  for (const k of KELAS) for (let j=0;j<NJAM();j++) for (let h=0;h<HARI.length;h++){
+    const id=cell(k,j,h); if(!id) continue;
+    const g=guruOf(id,k); if(!g) continue;
+    const key=h+"|"+j+"|"+g;
+    (peta[key]=peta[key]||[]).push({k,j,h,m:(mapelById(id)||{}).nama||"?"});
+  }
+  const daftar=[], konflik=new Set();
+  for (const key in peta){
+    if (peta[key].length>1){
+      const [h,j,g]=key.split("|");
+      daftar.push({hari:HARI[+h], jam:slotList()[+j]?.label||"", guru:g, kelas:peta[key]});
+      peta[key].forEach(x=>konflik.add(x.k+"|"+x.j+"|"+x.h));
+    }
+  }
+  return {daftar, konflik};
+}
 function setCell(k,j,h,v){
   pastikanKelas(k);
   const sebelum = st.jadwal[k][j][h];
@@ -800,112 +887,123 @@ function setCell(k,j,h,v){
   if (bentrokDengan.length) toast("bentrok","Jadwal bentrok!",`${g} sudah mengajar di kelas ${bentrokDengan.join(", ")} pada ${HARI[h]} JP ke-${j+1}.`,4800);
   else toast("sukses",judulAksi,`${m.nama} kelas ${k}, ${HARI[h]} JP ke-${j+1}.`,1800);
 }
-function cekBentrok(){
-  const peta = {};
-  for (const k of KELAS) for (let j=0;j<NJAM();j++) for (let h=0;h<HARI.length;h++){
-    const id = cell(k,j,h); if (!id) continue;
-    const g = guruOf(id,k); if (!g) continue;
-    const key = h+"|"+j+"|"+g;
-    (peta[key] = peta[key] || []).push({k,j,h,m:(mapelById(id)||{}).nama||"?"});
-  }
-  const daftar=[], konflik=new Set();
-  for (const key in peta){
-    if (peta[key].length>1){
-      const [h,j,g] = key.split("|");
-      daftar.push({hari:HARI[+h], jam:slotList()[+j]?.label||"", guru:g, kelas:peta[key]});
-      peta[key].forEach(x=>konflik.add(x.k+"|"+x.j+"|"+x.h));
-    }
-  }
-  return {daftar, konflik};
-}
 
 /* ---------- NOTIFIKASI ---------- */
-const IKON = {sukses:"✓", peringatan:"!", bentrok:"⚠", hapus:"✕", info:"i"};
+const IKON = {sukses:"✓",peringatan:"!",bentrok:"⚠",hapus:"✕",info:"i"};
 let toastTimer;
 function toast(tipe,judul,pesan,durasi=2800){
-  const el = document.getElementById("toast");
-  el.className = "toast " + tipe;
-  el.innerHTML = `<div class="ikon">${IKON[tipe]||"i"}</div><div><b>${esc(judul)}</b><p>${esc(pesan)}</p></div><div class="bar" style="animation-duration:${durasi}ms"></div>`;
-  void el.offsetWidth;
-  el.classList.add("tampil");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove("tampil"), durasi);
+  const el=document.getElementById("toast");
+  el.className="toast "+tipe;
+  el.innerHTML=`<div class="ikon">${IKON[tipe]||"i"}</div><div><b>${esc(judul)}</b><p>${esc(pesan)}</p></div><div class="bar" style="animation-duration:${durasi}ms"></div>`;
+  void el.offsetWidth; el.classList.add("tampil");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("tampil"),durasi);
 }
 
 /* ---------- MODAL ---------- */
 function tutupModal(){ document.getElementById("modal").classList.remove("buka"); }
-function bukaModal(html){
-  const m = document.getElementById("modal");
-  m.innerHTML = `<div class="kotak">${html}</div>`;
-  m.classList.add("buka");
-}
+function bukaModal(html){ const m=document.getElementById("modal"); m.innerHTML=`<div class="kotak">${html}</div>`; m.classList.add("buka"); }
 function modalKonfirmasi(judul,pesan,labelYa,onYa){
   bukaModal(`<h3>${esc(judul)}</h3><p>${esc(pesan)}</p>
     <div class="aksi"><button class="btn ghost" onclick="tutupModal()">Batal</button>
     <button class="btn hapus" id="mYa">${esc(labelYa)}</button></div>`);
-  document.getElementById("mYa").onclick = ()=>{ tutupModal(); onYa(); };
+  document.getElementById("mYa").onclick=()=>{ tutupModal(); onYa(); };
 }
-function opsiGuru(cur){
-  return st.guru.map(g=>`<option value="${esc(g)}" ${g===cur?"selected":""}>${esc(g)}</option>`).join("");
-}
+function opsiGuru(cur){ return st.guru.map(g=>`<option value="${esc(g)}" ${g===cur?"selected":""}>${esc(g)}</option>`).join(""); }
+
+/* Dialog isi/ubah jadwal: mode "Pilih mapel" atau "Mapel baru" */
 function bukaEditCell(k,j,h){
   const id = cell(k,j,h);
   const sl = slotList()[j];
+  const grade = gradeOf(k);
   const opsiMapel = mapelJTM().map(m=>`<option value="${m.id}" ${m.id===id?"selected":""}>${esc(m.nama)}</option>`).join("");
   const opsiKeg = st.mapel.filter(m=>m.kegiatan).map(m=>`<option value="${m.id}" ${m.id===id?"selected":""}>${esc(m.nama)}</option>`).join("");
+  const awal = mapelById(id);
+  const awalMapel = awal && !awal.kegiatan ? awal : null;
   bukaModal(`
     <h3>${id ? "Ubah jadwal" : "Isi jadwal"}</h3>
     <div class="sub-modal">Kelas ${esc(k)} &middot; ${HARI[h]} &middot; JP ke-${j+1} &middot; ${sl.label}</div>
-    <div class="field"><label for="mPilih">Mata pelajaran / kegiatan</label>
-      <select id="mPilih" class="sel" style="width:100%">
-        <option value="">— kosong —</option>
-        <optgroup label="Mata pelajaran">${opsiMapel}</optgroup>
-        <optgroup label="Kegiatan">${opsiKeg}</optgroup>
-      </select>
+    <div class="segmen" id="segMode">
+      <button class="aktif" type="button" data-mode="lama">Pilih mapel</button>
+      <button type="button" data-mode="baru">Mapel baru</button>
     </div>
-    <div class="info-guru" id="mGuru"></div>
-    <div style="margin-top:12px"><button class="btn kecil" id="mToggleBaru" type="button">+ Tambah mapel baru</button></div>
-    <div class="blok-baru hidden" id="mBaru">
+
+    <div id="modeLama" class="panel-mode">
+      <div class="field"><label for="mPilih">Mata pelajaran / kegiatan</label>
+        <select id="mPilih" class="sel">
+          <option value="">— kosong —</option>
+          <optgroup label="Mata pelajaran">${opsiMapel}</optgroup>
+          <optgroup label="Kegiatan">${opsiKeg}</optgroup>
+        </select></div>
+      <div id="blokJtm">
+        <div class="field"><label for="mJtmLama">Jumlah JTM (JP per minggu) untuk kelas ${esc(k)}</label>
+          <input id="mJtmLama" type="number" min="0" max="12"></div>
+        <div class="field"><label for="mGuruLama">Guru pengampu</label>
+          <select id="mGuruLama"><option value="">— belum diatur —</option>${opsiGuru("")}</select></div>
+      </div>
+      <div class="catatan" id="mInfoKeg" style="margin-top:0"></div>
+    </div>
+
+    <div id="modeBaru" class="panel-mode hidden">
       <div class="field"><label for="mNamaBaru">Nama mata pelajaran</label><input id="mNamaBaru" type="text" placeholder="contoh: Bahasa Sunda"></div>
-      <div class="field"><label for="mJtmBaru">Jumlah JP per minggu (JTM)</label><input id="mJtmBaru" type="number" min="0" max="12" value="2"></div>
+      <div class="field"><label for="mJtmBaru">Jumlah JTM (JP per minggu) untuk kelas ${esc(k)}</label><input id="mJtmBaru" type="number" min="0" max="12" value="2"></div>
       <div class="field"><label for="mGuruBaru">Guru pengampu</label>
         <select id="mGuruBaru"><option value="">— belum diatur —</option>${opsiGuru("")}</select></div>
     </div>
+
     <div class="aksi">
-      ${id ? `<button class="btn hapus kiri" id="mHapus">${ic("sampah","ic-sm")} Hapus</button>` : ""}
-      <button class="btn ghost" onclick="tutupModal()">Batal</button>
-      <button class="btn utama" id="mSimpan">Simpan</button>
+      ${id ? `<button class="btn hapus kiri" id="mHapus" type="button">${ic("sampah","ic-sm")} Hapus</button>` : ""}
+      <button class="btn ghost" type="button" onclick="tutupModal()">Batal</button>
+      <button class="btn utama" id="mSimpan" type="button">Simpan</button>
     </div>`);
+
   const sel = document.getElementById("mPilih");
-  const infoGuru = ()=>{
+  const jtmIn = document.getElementById("mJtmLama");
+  const guruSel = document.getElementById("mGuruLama");
+  const blokJtm = document.getElementById("blokJtm");
+  const info = document.getElementById("mInfoKeg");
+
+  function segarkanLama(){
     const m = mapelById(sel.value);
-    const el = document.getElementById("mGuru");
-    if (!m) el.textContent = "";
-    else if (m.kegiatan) el.textContent = "Kegiatan tidak memerlukan guru pengampu.";
-    else el.textContent = "Guru pengampu: " + (guruOf(m.id,k) || "belum diatur");
-  };
-  sel.onchange = infoGuru; infoGuru();
-  document.getElementById("mToggleBaru").onclick = ()=>{
-    document.getElementById("mBaru").classList.toggle("hidden");
-    document.getElementById("mNamaBaru").focus();
-  };
+    if (!m){ blokJtm.classList.add("hidden"); info.textContent=""; return; }
+    if (m.kegiatan){ blokJtm.classList.add("hidden"); info.textContent="Kegiatan tidak memiliki JTM maupun guru pengampu."; return; }
+    blokJtm.classList.remove("hidden"); info.textContent="";
+    jtmIn.value = m.jtm[grade-1] || 0;
+    guruSel.value = guruOf(m.id,k) || "";
+  }
+  sel.onchange = segarkanLama;
+  segarkanLama();
+
+  document.querySelectorAll("#segMode button").forEach(b=>b.onclick=()=>{
+    const baru = b.dataset.mode==="baru";
+    document.querySelectorAll("#segMode button").forEach(x=>x.classList.toggle("aktif", x===b));
+    document.getElementById("modeLama").classList.toggle("hidden", baru);
+    document.getElementById("modeBaru").classList.toggle("hidden", !baru);
+    if (baru) setTimeout(()=>document.getElementById("mNamaBaru").focus(),50);
+  });
+
   document.getElementById("mSimpan").onclick = ()=>{
+    const modeBaru = !document.getElementById("modeBaru").classList.contains("hidden");
     let nilai = sel.value;
-    const blok = document.getElementById("mBaru");
-    const namaBaru = document.getElementById("mNamaBaru").value.trim();
-    if (!blok.classList.contains("hidden") && namaBaru){
-      if (st.mapel.some(m=>m.nama.toLowerCase()===namaBaru.toLowerCase())){
-        toast("peringatan","Sudah ada",`"${namaBaru}" sudah terdaftar. Pilih dari daftar.`); return;
+    if (modeBaru){
+      const nama = document.getElementById("mNamaBaru").value.trim();
+      if (!nama){ toast("peringatan","Nama belum diisi","Tulis nama mata pelajaran baru."); return; }
+      if (st.mapel.some(m=>m.nama.toLowerCase()===nama.toLowerCase())){
+        toast("peringatan","Sudah ada",`"${nama}" sudah terdaftar. Pilih dari daftar mapel.`); return;
       }
-      const jtm = parseInt(document.getElementById("mJtmBaru").value,10)||0;
-      const grade = gradeOf(k);
-      const arr = [0,0,0,0,0,0]; arr[grade-1] = Math.max(0,jtm);
-      const baru = {id:"m"+(st.nextId++), nama:namaBaru, jtm:arr, kegiatan:false};
+      const jtm = Math.max(0, parseInt(document.getElementById("mJtmBaru").value,10)||0);
+      const arr=[0,0,0,0,0,0]; arr[grade-1]=jtm;
+      const baru = {id:"m"+(st.nextId++), nama, jtm:arr, kegiatan:false};
       st.mapel.push(baru);
       const g = document.getElementById("mGuruBaru").value;
-      if (g){ if (!st.pengampu[baru.id]) st.pengampu[baru.id]={}; st.pengampu[baru.id][k]=g; }
+      if (g){ st.pengampu[baru.id]={[k]:g}; }
       nilai = baru.id;
-      toast("sukses","Mapel baru ditambahkan",`${namaBaru} (${jtm} JP) masuk daftar mapel.`,2000);
+      toast("sukses","Mapel baru ditambahkan",`${nama} (${jtm} JP) masuk daftar mapel.`,2000);
+    } else if (awalMapel && sel.value===awalMapel.id || (sel.value && !mapelById(sel.value).kegiatan)){
+      const m = mapelById(sel.value);
+      const jtm = Math.max(0, parseInt(jtmIn.value,10)||0);
+      if (m.jtm[grade-1]!==jtm){ m.jtm[grade-1]=jtm; }
+      if (guruSel.value){ if(!st.pengampu[m.id]) st.pengampu[m.id]={}; st.pengampu[m.id][k]=guruSel.value; }
+      else if (st.pengampu[m.id]) st.pengampu[m.id][k]="";
     }
     tutupModal();
     setCell(k,j,h,nilai);
@@ -919,7 +1017,7 @@ function hapusCell(k,j,h){
 }
 function tambahJP(){
   st.jam.jumlah = Math.min(12, st.jam.jumlah+1);
-  simpan(); animasiFlag = true; render();
+  simpan(); animasiFlag=true; render();
   toast("sukses","JP ditambahkan",`Sekarang ${st.jam.jumlah} JP per hari.`,1800);
 }
 function kurangiJP(){
@@ -927,34 +1025,37 @@ function kurangiJP(){
   const terpakai = KELAS.some(k=>(st.jadwal[k]||[])[st.jam.jumlah-1]?.some(Boolean));
   const lakukan = ()=>{
     st.jam.jumlah -= 1;
-    KELAS.forEach(k=>{ if (st.jadwal[k]) st.jadwal[k] = st.jadwal[k].slice(0, st.jam.jumlah); });
-    simpan(); animasiFlag = true; render();
+    KELAS.forEach(k=>{ if (st.jadwal[k]) st.jadwal[k]=st.jadwal[k].slice(0,st.jam.jumlah); });
+    simpan(); animasiFlag=true; render();
     toast("hapus","JP dikurangi",`Sekarang ${st.jam.jumlah} JP per hari.`,1800);
   };
-  if (terpakai) modalKonfirmasi("Kurangi JP", "Baris JP terakhir masih berisi jadwal di beberapa kelas. Baris tersebut akan ikut terhapus.", "Kurangi", lakukan);
+  if (terpakai) modalKonfirmasi("Kurangi JP","Baris JP terakhir masih berisi jadwal di beberapa kelas. Baris tersebut akan ikut terhapus.","Kurangi",lakukan);
   else lakukan();
 }
 
 /* ---------- LOGIN ---------- */
 function daftarLogin(){
-  return [{tipe:"admin", nama:"Admin", sub:"Akses penuh, memerlukan PIN"}]
-    .concat([...st.guru].sort().map(g=>({tipe:"guru", nama:g, sub:st.wali[Object.keys(st.wali).find(k=>st.wali[k]===g)] ? "Wali kelas "+Object.keys(st.wali).find(k=>st.wali[k]===g) : "Guru"})));
+  return [{tipe:"admin",nama:"Admin",sub:"Akses penuh, memerlukan PIN"}].concat(
+    [...st.guru].sort().map(g=>{
+      const k = Object.keys(st.wali).find(x=>st.wali[x]===g);
+      return {tipe:"guru",nama:g,sub:k?"Wali kelas "+k:"Guru"};
+    }));
 }
 function toggleDropdown(){ document.getElementById("ddLogin").classList.toggle("buka"); }
 function renderLogin(){
   const list = daftarLogin();
-  document.getElementById("ddPanel").innerHTML = list.length ? list.map((x,i)=>`
-    <button class="dd-item ${loginPilih && loginPilih.nama===x.nama ? "terpilih":""}" type="button" onclick="pilihLogin(${i})">
-      <span class="dd-avatar ${x.tipe==="admin"?"admin":""}">${x.tipe==="admin" ? ic("gembok","ic-sm") : inisial(x.nama)}</span>
-      <span>${esc(x.nama)}<small>${esc(x.sub)}</small></span>
-    </button>`).join("") : `<div class="dd-kosong">Belum ada guru terdaftar.</div>`;
   window._daftarLogin = list;
+  document.getElementById("ddPanel").innerHTML = list.map((x,i)=>`
+    <button class="dd-item ${loginPilih&&loginPilih.nama===x.nama?"terpilih":""}" type="button" onclick="pilihLogin(${i})">
+      <span class="dd-avatar ${x.tipe==="admin"?"admin":""}">${x.tipe==="admin"?ic("gembok","ic-sm"):inisial(x.nama)}</span>
+      <span>${esc(x.nama)}<small>${esc(x.sub)}</small></span>
+    </button>`).join("");
 }
 function pilihLogin(i){
   const x = window._daftarLogin[i];
   loginPilih = x;
-  document.getElementById("ddTeks").textContent = x.nama;
-  document.getElementById("ddTeks").classList.remove("placeholder");
+  const t = document.getElementById("ddTeks");
+  t.textContent = x.nama; t.classList.remove("placeholder");
   document.getElementById("pinWrap").classList.toggle("tampil", x.tipe==="admin");
   if (x.tipe==="admin") setTimeout(()=>document.getElementById("pinInput").focus(),200);
   document.getElementById("ddLogin").classList.remove("buka");
@@ -962,122 +1063,123 @@ function pilihLogin(i){
 }
 function masuk(){
   if (!loginPilih){
-    const dd = document.getElementById("ddBtn");
-    dd.classList.remove("shake"); void dd.offsetWidth; dd.classList.add("shake");
+    const dd=document.getElementById("ddBtn"); dd.classList.remove("shake"); void dd.offsetWidth; dd.classList.add("shake");
     toggleDropdown(); return;
   }
   if (loginPilih.tipe==="admin"){
-    const pin = document.getElementById("pinInput").value.trim();
-    if (pin!==PIN_ADMIN){
-      const p = document.getElementById("pinInput");
+    const p=document.getElementById("pinInput");
+    if (p.value.trim()!==PIN_ADMIN){
       p.classList.remove("shake"); void p.offsetWidth; p.classList.add("shake");
-      toast("peringatan","PIN salah","Periksa kembali PIN admin Anda.");
-      p.value=""; p.focus(); return;
+      toast("peringatan","PIN salah","Periksa kembali PIN admin Anda."); p.value=""; p.focus(); return;
     }
-    sesi = {tipe:"admin", nama:"Admin"};
-  } else {
-    sesi = {tipe:"guru", nama:loginPilih.nama};
-  }
+    sesi={tipe:"admin",nama:"Admin"};
+  } else sesi={tipe:"guru",nama:loginPilih.nama};
   localStorage.setItem(KEY+"-sesi", JSON.stringify(sesi));
-  const lg = document.getElementById("login");
+  const lg=document.getElementById("login");
   lg.classList.add("keluar");
-  setTimeout(()=>{ lg.style.display="none"; tampilkanAplikasi(); }, 450);
+  setTimeout(()=>{ lg.style.display="none"; tampilkanAplikasi(); },450);
 }
 function keluar(){
-  sesi = null; localStorage.removeItem(KEY+"-sesi");
-  loginPilih = null;
+  sesi=null; localStorage.removeItem(KEY+"-sesi"); loginPilih=null;
+  tutupMenu();
   document.getElementById("app").classList.add("hidden");
-  const lg = document.getElementById("login");
-  lg.style.display=""; lg.classList.remove("keluar");
-  document.getElementById("ddTeks").textContent = "Pilih nama Anda";
-  document.getElementById("ddTeks").classList.add("placeholder");
+  const lg=document.getElementById("login"); lg.style.display=""; lg.classList.remove("keluar");
+  const t=document.getElementById("ddTeks"); t.textContent="Pilih nama Anda"; t.classList.add("placeholder");
   document.getElementById("pinWrap").classList.remove("tampil");
-  document.getElementById("pinInput").value = "";
+  document.getElementById("pinInput").value="";
   renderLogin();
 }
 function tampilkanAplikasi(){
   document.getElementById("app").classList.remove("hidden");
   document.querySelectorAll(".only-admin").forEach(el=>el.classList.toggle("hidden", !adalahAdmin()));
-  const s = document.getElementById("sesiKartu");
-  s.innerHTML = `<span class="dd-avatar ${adalahAdmin()?"admin":""}">${adalahAdmin()?ic("gembok","ic-sm"):inisial(sesi.nama)}</span>
-    <div class="teks"><b>${esc(sesi.nama)}</b><small>${adalahAdmin()?"Administrator":(kelasSaya().length?"Wali kelas "+kelasSaya().join(", "):"Guru")}</small></div>`;
-  const ks = kelasSaya();
+  document.querySelectorAll(".only-guru").forEach(el=>el.classList.toggle("hidden", adalahAdmin()));
+  const ks=kelasSaya();
+  document.getElementById("sesiKartu").innerHTML = `<span class="dd-avatar ${adalahAdmin()?"admin":""}">${adalahAdmin()?ic("gembok","ic-sm"):inisial(sesi.nama)}</span>
+    <div class="teks"><b>${esc(sesi.nama)}</b><small>${adalahAdmin()?"Administrator":(ks.length?"Wali kelas "+ks.join(", "):"Guru")}</small></div>`;
   aktifKelas = ks.includes(aktifKelas) ? aktifKelas : (ks[0]||"");
-  aktifCetak = ks.includes(aktifCetak) ? aktifCetak : (ks[0]||"6B");
-  aktifMenu = "dashboard";
+  aktifCetak = ks.includes(aktifCetak) ? aktifCetak : (ks[0]||"");
   pindahMenu("dashboard");
 }
 
-/* ---------- NAVIGASI ---------- */
+/* ---------- MENU, SIDEBAR & BOTTOM NAV ---------- */
+function bukaMenu(){
+  document.getElementById("sidebar").classList.add("buka");
+  document.getElementById("backdropMenu").classList.add("tampil");
+}
+function tutupMenu(){
+  document.getElementById("sidebar").classList.remove("buka");
+  document.getElementById("backdropMenu").classList.remove("tampil");
+}
 function pindahMenu(menu){
   if (!menuDiizinkan(menu)) return;
-  aktifMenu = menu;
+  aktifMenu=menu;
+  tutupMenu();
   document.querySelectorAll(".menu-item[data-menu]").forEach(b=>b.classList.toggle("aktif", b.dataset.menu===menu));
+  document.querySelectorAll(".bn[data-bn]").forEach(b=>b.classList.toggle("aktif", b.dataset.bn===menu));
   document.querySelectorAll("main section").forEach(s=>s.classList.remove("aktif"));
   document.getElementById("menu-"+menu).classList.add("aktif");
-  document.getElementById("judulHalaman").textContent = JUDUL[menu];
-  animasiFlag = true; render();
+  document.getElementById("judulHalaman").textContent=JUDUL[menu];
+  animasiFlag=true; render();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 function pindahSub(sub){
-  aktifSub = sub;
+  aktifSub=sub;
   document.querySelectorAll("#subtab button").forEach(b=>b.classList.toggle("aktif", b.dataset.sub===sub));
-  const map = {jtm:"pane-jtm", tambahMapel:"pane-tambahMapel", guru:"pane-guru", pengampu:"pane-pengampu", jam:"pane-jam"};
+  const map={jtm:"pane-jtm",tambahMapel:"pane-tambahMapel",guru:"pane-guru",pengampu:"pane-pengampu",jam:"pane-jam"};
   document.querySelectorAll(".pane").forEach(p=>p.classList.remove("aktif"));
   document.getElementById(map[sub]).classList.add("aktif");
   renderPengaturan();
 }
 function toggleSidebar(){
-  const app = document.getElementById("app");
+  const app=document.getElementById("app");
   app.classList.toggle("mini");
-  const mini = app.classList.contains("mini");
+  const mini=app.classList.contains("mini");
   localStorage.setItem(KEY+"-mini", mini?"1":"0");
-  document.getElementById("ikonCiut").style.transform = mini ? "rotate(180deg)" : "";
+  document.getElementById("ikonCiut").style.transform = mini?"rotate(180deg)":"";
 }
 function setTema(v){
-  st.tema = v; simpan();
-  document.documentElement.setAttribute("data-tema", v);
-  document.getElementById("pilihTema").value = v;
+  st.tema=v; simpan();
+  document.documentElement.setAttribute("data-tema",v);
+  document.getElementById("pilihTema").value=v;
 }
-function pilihKelas(k){ aktifKelas = k; animasiFlag = true; render(); }
+function pilihKelas(k){ aktifKelas=k; animasiFlag=true; render(); }
 
 /* ---------- DASHBOARD ---------- */
 function renderDashboard(){
-  const {daftar, konflik} = cekBentrok();
-  const ks = kelasSaya();
-  const totT = ks.reduce((s,k)=>s+progKelas(k).t,0);
-  const totTg = ks.reduce((s,k)=>s+progKelas(k).tg,0);
-  const pct = totTg ? Math.round(totT/totTg*100) : 0;
-  document.getElementById("judulProgres").textContent = adalahAdmin() ? "Progres Pengisian Jadwal" : "Progres Kelas Saya";
-  document.getElementById("subProgres").textContent = adalahAdmin() ? "Jumlah JTM yang sudah terisi dibanding target KMA, untuk seluruh kelas." : "Jumlah JTM yang sudah terisi dibanding target KMA untuk kelas yang Anda ampu.";
-  document.getElementById("judulKartuKelas").textContent = adalahAdmin() ? "Ringkasan per Kelas" : "Kelas Saya";
-  document.getElementById("besarPersen").textContent = pct+"%";
-  document.getElementById("progTotal").style.setProperty("--w", pct+"%");
+  const {daftar,konflik}=cekBentrok();
+  const ks=kelasSaya();
+  const totT=ks.reduce((s,k)=>s+progKelas(k).t,0);
+  const totTg=ks.reduce((s,k)=>s+progKelas(k).tg,0);
+  const pct=totTg?Math.round(totT/totTg*100):0;
+  document.getElementById("judulProgres").textContent = adalahAdmin()?"Progres Pengisian Jadwal":"Progres Kelas Saya";
+  document.getElementById("subProgres").textContent = adalahAdmin()?"JTM terisi dibanding target KMA, seluruh kelas.":"JTM terisi dibanding target KMA untuk kelas Anda.";
+  document.getElementById("judulKartuKelas").textContent = adalahAdmin()?"Ringkasan per Kelas":"Kelas Saya";
+  document.getElementById("besarPersen").textContent=pct+"%";
+  document.getElementById("progTotal").style.setProperty("--w",pct+"%");
   document.getElementById("teksTotal").innerHTML = ks.length
     ? `Terisi <b>${totT}</b> dari <b>${totTg}</b> JTM per minggu${adalahAdmin()?" di seluruh kelas":""}.`
     : "Anda belum ditetapkan sebagai wali kelas. Hubungi admin untuk mengatur kelas Anda.";
-
-  const bentrokTotal = daftar.length;
   if (adalahAdmin()){
-    const guruAktif = new Set(Object.values(st.pengampu).flatMap(o=>Object.values(o)).filter(Boolean)).size;
-    document.getElementById("statistik").innerHTML = `
-      <div class="stat"><div class="ikon-bulat">${ic("kelas")}</div><div><div class="angka">${KELAS.length}</div><div class="label">Jumlah rombel</div></div></div>
-      <div class="stat"><div class="ikon-bulat">${ic("buku")}</div><div><div class="angka">${mapelJTM().length}</div><div class="label">Mata pelajaran (JTM)</div></div></div>
+    const guruAktif=new Set(Object.values(st.pengampu).flatMap(o=>Object.values(o)).filter(Boolean)).size;
+    document.getElementById("statistik").innerHTML=`
+      <div class="stat"><div class="ikon-bulat">${ic("kelas")}</div><div><div class="angka">${KELAS.length}</div><div class="label">Rombel</div></div></div>
+      <div class="stat"><div class="ikon-bulat">${ic("buku")}</div><div><div class="angka">${mapelJTM().length}</div><div class="label">Mapel (JTM)</div></div></div>
       <div class="stat"><div class="ikon-bulat">${ic("guru")}</div><div><div class="angka">${st.guru.length}</div><div class="label">Guru &middot; ${guruAktif} bertugas</div></div></div>
-      <div class="stat ${bentrokTotal?"bahaya":""}"><div class="ikon-bulat">${ic("cek")}</div><div><div class="angka">${bentrokTotal}</div><div class="label">Bentrok jadwal</div></div></div>`;
+      <div class="stat ${daftar.length?"bahaya":""}"><div class="ikon-bulat">${ic("cek")}</div><div><div class="angka">${daftar.length}</div><div class="label">Bentrok</div></div></div>`;
   } else {
-    const mapelSaya = new Set();
-    ks.forEach(k=>{ for (const r of (st.jadwal[k]||[])) r.forEach(id=>{ if (id){ const m=mapelById(id); if (m && !m.kegiatan) mapelSaya.add(id);} }); });
-    document.getElementById("statistik").innerHTML = `
+    const mapelSaya=new Set();
+    ks.forEach(k=>{ for (const r of (st.jadwal[k]||[])) r.forEach(id=>{ const m=mapelById(id); if(m&&!m.kegiatan) mapelSaya.add(id); }); });
+    const kelasBentrok = ks.filter(k=>[...konflik].some(x=>x.startsWith(k+"|"))).length;
+    document.getElementById("statistik").innerHTML=`
       <div class="stat"><div class="ikon-bulat">${ic("kelas")}</div><div><div class="angka">${ks.length}</div><div class="label">Kelas diampu</div></div></div>
-      <div class="stat"><div class="ikon-bulat">${ic("buku")}</div><div><div class="angka">${mapelSaya.size}</div><div class="label">Mapel di jadwal saya</div></div></div>
+      <div class="stat"><div class="ikon-bulat">${ic("buku")}</div><div><div class="angka">${mapelSaya.size}</div><div class="label">Mapel di jadwal</div></div></div>
       <div class="stat"><div class="ikon-bulat">${ic("cek")}</div><div><div class="angka">${ks.length?(ks.every(k=>kelasOk(k))?"Lengkap":"Belum"):"–"}</div><div class="label">Status JTM</div></div></div>
-      <div class="stat ${ks.some(k=>[...konflik].some(x=>x.startsWith(k+"|")))?"bahaya":""}"><div class="ikon-bulat">${ic("cek")}</div><div><div class="angka">${ks.filter(k=>[...konflik].some(x=>x.startsWith(k+"|"))).length}</div><div class="label">Kelas bentrok</div></div></div>`;
+      <div class="stat ${kelasBentrok?"bahaya":""}"><div class="ikon-bulat">${ic("cek")}</div><div><div class="angka">${kelasBentrok}</div><div class="label">Kelas bentrok</div></div></div>`;
   }
-
   document.getElementById("kartuKelas").innerHTML = ks.length ? ks.map((k,i)=>{
-    const p = progKelas(k);
-    const ada = [...konflik].some(x=>x.startsWith(k+"|"));
-    const s1 = ada ? ["bentrok","Bentrok"] : (p.t===p.tg ? ["lengkap","Lengkap"] : ["belum","Belum lengkap"]);
+    const p=progKelas(k);
+    const ada=[...konflik].some(x=>x.startsWith(k+"|"));
+    const s1 = ada?["bentrok","Bentrok"]:(p.t===p.tg?["lengkap","Lengkap"]:["belum","Belum lengkap"]);
     return `<button class="kcard" style="animation-delay:${i*50}ms" onclick="bukaKelasDariDashboard('${k}')">
       <div class="kcard-head"><div><div class="kelas">Kelas ${k}</div><div class="wali">${esc(st.wali[k]||"Wali kelas belum diatur")}</div></div>
       <span class="chip-status ${s1[0]}">${s1[1]}</span></div>
@@ -1086,68 +1188,63 @@ function renderDashboard(){
     </button>`;
   }).join("") : `<div class="kosong-besar" style="grid-column:1/-1">Belum ada kelas yang diampu.</div>`;
 }
-function bukaKelasDariDashboard(k){ aktifKelas = k; pindahMenu("input"); }
+function bukaKelasDariDashboard(k){ aktifKelas=k; pindahMenu("input"); }
 
 /* ---------- INPUT JADWAL ---------- */
 function renderTombolKelas(){
-  const ks = kelasSaya();
+  const ks=kelasSaya();
   document.getElementById("tombolKelas").innerHTML = ks.length ? ks.map((k,i)=>`
     <button class="kelas-btn ${k===aktifKelas?"aktif":""}" style="animation:muncul .4s ease ${i*30}ms both" onclick="pilihKelas('${k}')">
       Kelas ${k}<span class="titik ${kelasOk(k)?"ok":"belum"}"></span></button>`).join("")
     : `<span class="kosong-teks">Anda belum menjadi wali kelas mana pun.</span>`;
 }
 function renderJadwal(){
-  const k = aktifKelas;
-  const kartu = document.getElementById("kartuJadwal");
+  const k=aktifKelas;
+  const kartu=document.getElementById("kartuJadwal");
   if (!k){
-    document.getElementById("judulKelas").textContent = "Jadwal";
-    document.getElementById("alertKelas").innerHTML = "";
-    document.getElementById("tabelJadwal").innerHTML = "";
+    document.getElementById("judulKelas").textContent="Jadwal";
+    document.getElementById("alertKelas").innerHTML="";
+    document.getElementById("tabelJadwal").innerHTML="";
     kartu.querySelector(".aksi-head").classList.add("hidden");
     return;
   }
   kartu.querySelector(".aksi-head").classList.remove("hidden");
   pastikanKelas(k);
-  const anim = animasiFlag;
-  document.getElementById("judulKelas").textContent = "Jadwal Kelas " + k + (st.wali[k] ? " · " + st.wali[k] : "");
-  const {konflik} = cekBentrok();
-  const kurang = mapelJTM().filter(m=>terisi(k,m.id)!==targetOf(m,k));
+  const anim=animasiFlag;
+  document.getElementById("judulKelas").textContent="Jadwal Kelas "+k+(st.wali[k]?" · "+st.wali[k]:"");
+  const {konflik}=cekBentrok();
+  const kurang=mapelJTM().filter(m=>terisi(k,m.id)!==targetOf(m,k));
   document.getElementById("alertKelas").innerHTML = kurang.length
     ? `<div class="info">⚠ JTM belum sesuai: ${kurang.map(m=>`${esc(m.nama)} (${terisi(k,m.id)}/${targetOf(m,k)})`).join(", ")}</div>`
     : `<div class="info ok">✓ Seluruh JTM kelas ${k} sudah sesuai KMA.</div>`;
 
-  const slots = slotList();
-  let h = `<thead><tr><th style="text-align:center">Waktu</th>${HARI.map(x=>`<th style="text-align:center">${x}</th>`).join("")}</tr></thead><tbody>`;
+  const slots=slotList();
+  let h=`<thead><tr><th style="text-align:center">Waktu</th>${HARI.map(x=>`<th style="text-align:center">${x}</th>`).join("")}</tr></thead><tbody>`;
   slots.forEach((sl,j)=>{
-    h += `<tr class="${anim?"masuk":""}" style="--i:${j}"><td class="waktu">${sl.label}<small>JP ke-${sl.jp}</small></td>`;
+    h+=`<tr class="${anim?"masuk":""}" style="--i:${j}"><td class="waktu">${sl.label}<small>JP ke-${sl.jp}</small></td>`;
     for (let x=0;x<HARI.length;x++){
-      const id = cell(k,j,x);
-      const m = mapelById(id);
-      const g = m && !m.kegiatan ? guruOf(id,k) : "";
-      const bentrok = konflik.has(k+"|"+j+"|"+x);
+      const id=cell(k,j,x);
+      const m=mapelById(id);
+      const g=m&&!m.kegiatan?guruOf(id,k):"";
+      const bentrok=konflik.has(k+"|"+j+"|"+x);
       let isi;
       if (m){
-        isi = `<div class="sel-isi"><div class="sel-nama">${esc(m.nama)}</div>
+        isi=`<div class="sel-isi"><div class="sel-nama">${esc(m.nama)}</div>
           ${m.kegiatan?"":`<div class="sel-guru ${g?"":"kosong"}">${g?esc(g):"guru belum diatur"}</div>`}
           ${bentrok?`<div class="sel-guru kosong">⚠ bentrok</div>`:""}</div>
           <div class="sel-aksi">
             <button class="btn-ikon" title="Ubah" onclick="bukaEditCell('${k}',${j},${x})">${ic("pensil","ic-sm")}</button>
             <button class="btn-ikon hapus" title="Hapus" onclick="hapusCell('${k}',${j},${x})">${ic("sampah","ic-sm")}</button>
           </div>`;
-      } else {
-        isi = `<div class="sel-tambah">${ic("tambah")}</div>`;
-      }
-      h += `<td class="sel-cell ${bentrok?"konflik":""} ${m?"terisi":"kosong"}" onclick="klikSel(event,'${k}',${j},${x})">${isi}</td>`;
+      } else isi=`<div class="sel-tambah">${ic("tambah")}</div>`;
+      h+=`<td class="sel-cell ${bentrok?"konflik":""} ${m?"terisi":"kosong"}" onclick="klikSel(event,'${k}',${j},${x})">${isi}</td>`;
     }
-    h += `</tr>`;
+    h+=`</tr>`;
   });
-  h += `</tbody>`;
-  document.getElementById("tabelJadwal").innerHTML = h;
+  h+=`</tbody>`;
+  document.getElementById("tabelJadwal").innerHTML=h;
 }
-function klikSel(e,k,j,h){
-  if (e.target.closest(".sel-aksi")) return;
-  bukaEditCell(k,j,h);
-}
+function klikSel(e,k,j,h){ if (e.target.closest(".sel-aksi")) return; bukaEditCell(k,j,h); }
 
 /* ---------- PENGATURAN (ADMIN) ---------- */
 function renderPengaturan(){
@@ -1156,99 +1253,91 @@ function renderPengaturan(){
   if (aktifSub==="guru") renderGuru();
   if (aktifSub==="pengampu") renderPengampu();
   if (aktifSub==="jam") renderJam();
-  if (aktifSub==="guru" || aktifSub==="pengampu") {}
 }
 function ubahMapel(id,field,val){
-  const m = mapelById(id); if (!m) return;
+  const m=mapelById(id); if(!m) return;
   if (field==="nama"){
-    const v = val.trim();
+    const v=val.trim();
     if (!v){ toast("peringatan","Nama kosong","Nama tidak boleh kosong."); renderMapel(); return; }
-    m.nama = v;
-  } else {
-    m.jtm[field] = Math.max(0, parseInt(val,10)||0);
-  }
+    m.nama=v;
+  } else m.jtm[field]=Math.max(0,parseInt(val,10)||0);
   simpan(); render();
   toast("sukses","Tersimpan","Perubahan disimpan.",1400);
 }
 function tambahMapel(){
-  const el = document.getElementById("fNama");
-  const nama = el.value.trim();
-  const jenis = document.getElementById("fJenis").value;
-  const jtm = [0,1,2,3,4,5].map(i=>Math.max(0,parseInt(document.getElementById("fJ"+i).value,10)||0));
+  const el=document.getElementById("fNama");
+  const nama=el.value.trim();
+  const jenis=document.getElementById("fJenis").value;
+  const jtm=[0,1,2,3,4,5].map(i=>Math.max(0,parseInt(document.getElementById("fJ"+i).value,10)||0));
   if (!nama){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); toast("peringatan","Nama belum diisi","Tulis nama mata pelajaran terlebih dahulu."); el.focus(); return; }
   if (st.mapel.some(m=>m.nama.toLowerCase()===nama.toLowerCase())){ toast("peringatan","Sudah ada",`"${nama}" sudah terdaftar.`); return; }
-  const keg = jenis==="kegiatan";
-  st.mapel.push({id:"m"+(st.nextId++), nama, jtm: keg?[0,0,0,0,0,0]:jtm, kegiatan:keg});
+  const keg=jenis==="kegiatan";
+  st.mapel.push({id:"m"+(st.nextId++), nama, jtm:keg?[0,0,0,0,0,0]:jtm, kegiatan:keg});
   simpan();
   el.value=""; [0,1,2,3,4,5].forEach(i=>document.getElementById("fJ"+i).value=0);
   document.getElementById("fJenis").value="mapel";
-  animasiFlag = true; render();
+  animasiFlag=true; render();
   toast("sukses","Mapel ditambahkan",`${nama} berhasil ditambahkan.`);
 }
 function hapusMapel(id){
-  const m = mapelById(id);
-  modalKonfirmasi("Hapus mata pelajaran", `"${m.nama}" akan dihapus beserta isian jadwal dan pengampu-nya.`, "Hapus", ()=>{
-    st.mapel = st.mapel.filter(x=>x.id!==id);
+  const m=mapelById(id);
+  modalKonfirmasi("Hapus mata pelajaran",`"${m.nama}" akan dihapus beserta isian jadwal dan pengampu-nya.`,"Hapus",()=>{
+    st.mapel=st.mapel.filter(x=>x.id!==id);
     delete st.pengampu[id];
-    for (const k in st.jadwal) st.jadwal[k].forEach(r=>r.forEach((v,i)=>{ if (v===id) r[i]=""; }));
-    simpan(); animasiFlag = true; render();
+    for (const k in st.jadwal) st.jadwal[k].forEach(r=>r.forEach((v,i)=>{ if(v===id) r[i]=""; }));
+    simpan(); animasiFlag=true; render();
     toast("hapus","Mapel dihapus",`${m.nama} telah dihapus.`);
   });
 }
 function renderMapel(){
-  const anim = animasiFlag;
-  let h = `<table><thead><tr><th style="width:56px">No</th><th>Mata pelajaran</th>`;
-  for (let g=1; g<=6; g++) h += `<th style="text-align:center">Kls ${g}</th>`;
-  h += `<th style="width:60px"></th></tr></thead><tbody>`;
+  const anim=animasiFlag;
+  let h=`<table><thead><tr><th style="width:50px">No</th><th>Mata pelajaran</th>`;
+  for (let g=1;g<=6;g++) h+=`<th style="text-align:center">Kls ${g}</th>`;
+  h+=`<th style="width:56px"></th></tr></thead><tbody>`;
   st.mapel.forEach((m,i)=>{
-    h += `<tr class="${anim?"masuk":""}" style="--i:${i}"><td>${i+1}</td>
-      <td><input class="sel" style="min-width:220px" type="text" value="${esc(m.nama)}" onchange="ubahMapel('${m.id}','nama',this.value)">${m.kegiatan?'<span class="tag k">kegiatan</span>':''}</td>`;
-    for (let g=0; g<6; g++){
-      h += m.kegiatan ? `<td style="text-align:center;color:var(--muted)">–</td>`
+    h+=`<tr class="${anim?"masuk":""}" style="--i:${i}"><td>${i+1}</td>
+      <td><input class="sel" style="min-width:200px" type="text" value="${esc(m.nama)}" onchange="ubahMapel('${m.id}','nama',this.value)">${m.kegiatan?'<span class="tag k">kegiatan</span>':''}</td>`;
+    for (let g=0;g<6;g++){
+      h+= m.kegiatan ? `<td style="text-align:center;color:var(--muted)">–</td>`
         : `<td style="text-align:center"><input class="num" type="number" min="0" max="12" value="${m.jtm[g]}" onchange="ubahMapel('${m.id}',${g},this.value)"></td>`;
     }
-    h += `<td><button class="btn-ikon hapus" title="Hapus" onclick="hapusMapel('${m.id}')">${ic("sampah","ic-sm")}</button></td></tr>`;
+    h+=`<td><button class="btn-ikon hapus" title="Hapus" onclick="hapusMapel('${m.id}')">${ic("sampah","ic-sm")}</button></td></tr>`;
   });
   const tot=[0,0,0,0,0,0];
   mapelJTM().forEach(m=>m.jtm.forEach((v,g)=>tot[g]+=v));
-  h += `</tbody><tfoot><tr><th colspan="2">Total JTM per minggu</th>${tot.map(t=>`<th class="totalcell" style="text-align:center">${t}</th>`).join("")}<th></th></tr></tfoot></table>`;
-  document.getElementById("tabelMapel").innerHTML = h;
+  h+=`</tbody><tfoot><tr><th colspan="2">Total JTM per minggu</th>${tot.map(t=>`<th class="totalcell" style="text-align:center">${t}</th>`).join("")}<th></th></tr></tfoot></table>`;
+  document.getElementById("tabelMapel").innerHTML=h;
 }
-
-/* Tambah guru dengan wali dan identitas opsional */
 function isiFormWali(){
-  const sel = document.getElementById("fWali");
-  const terpakai = k => st.wali[k] ? ` (${st.wali[k].split(",")[0]})` : "";
-  sel.innerHTML = `<option value="">— bukan wali kelas —</option>` +
-    KELAS.map(k=>`<option value="${k}">Kelas ${k}${terpakai(k)}</option>`).join("");
+  const sel=document.getElementById("fWali");
+  sel.innerHTML=`<option value="">— bukan wali kelas —</option>`+KELAS.map(k=>`<option value="${k}">Kelas ${k}${st.wali[k]?" ("+st.wali[k].split(",")[0]+")":""}</option>`).join("");
 }
 function tambahGuru(){
-  const el = document.getElementById("fGuru");
-  const n = el.value.trim();
+  const el=document.getElementById("fGuru");
+  const n=el.value.trim();
   if (!n){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); toast("peringatan","Nama belum diisi","Nama guru wajib diisi."); el.focus(); return; }
   if (st.guru.includes(n)){ toast("peringatan","Sudah ada",`${n} sudah terdaftar.`); return; }
-  const kelas = document.getElementById("fWali").value;
-  const jenis = document.getElementById("fJenisId").value;
-  const nomor = document.getElementById("fNomor").value.trim();
+  const kelas=document.getElementById("fWali").value;
+  const jenis=document.getElementById("fJenisId").value;
+  const nomor=document.getElementById("fNomor").value.trim();
   st.guru.push(n); st.guru.sort();
-  st.guruDetail = st.guruDetail || {};
-  st.guruDetail[n] = {jenis: jenis, nomor: nomor};
-  let pesan = `${n} masuk daftar guru.`;
+  st.guruDetail=st.guruDetail||{};
+  st.guruDetail[n]={jenis,nomor};
+  let pesan=`${n} masuk daftar guru.`;
   if (kelas){
-    const lama = st.wali[kelas];
-    st.wali[kelas] = n;
-    if (lama && lama!==n) pesan += ` Menggantikan wali kelas ${kelas} sebelumnya (${lama}).`;
-    else pesan += ` Ditetapkan sebagai wali kelas ${kelas}.`;
+    const lama=st.wali[kelas];
+    st.wali[kelas]=n;
+    pesan += lama && lama!==n ? ` Menggantikan wali kelas ${kelas} sebelumnya (${lama}).` : ` Ditetapkan sebagai wali kelas ${kelas}.`;
   }
   simpan();
   el.value=""; document.getElementById("fWali").value=""; document.getElementById("fJenisId").value=""; document.getElementById("fNomor").value="";
-  animasiFlag = true; render();
+  animasiFlag=true; render();
   toast("sukses","Guru ditambahkan",pesan,3000);
 }
 function hapusGuru(idx){
-  const nama = st.guru[idx];
-  modalKonfirmasi("Hapus guru", `${nama} akan dihapus dan dilepas dari seluruh pengampu serta wali kelas.`, "Hapus", ()=>{
-    st.guru = st.guru.filter(g=>g!==nama);
+  const nama=st.guru[idx];
+  modalKonfirmasi("Hapus guru",`${nama} akan dihapus dan dilepas dari seluruh pengampu serta wali kelas.`,"Hapus",()=>{
+    st.guru=st.guru.filter(g=>g!==nama);
     if (st.guruDetail) delete st.guruDetail[nama];
     for (const id in st.pengampu) for (const k in st.pengampu[id]) if (st.pengampu[id][k]===nama) st.pengampu[id][k]="";
     for (const k in st.wali) if (st.wali[k]===nama) st.wali[k]="";
@@ -1260,68 +1349,86 @@ function renderGuru(){
   isiFormWali();
   document.getElementById("daftarGuru").innerHTML = st.guru.length
     ? st.guru.map((g,i)=>{
-        const d = (st.guruDetail||{})[g]||{};
-        const kelas = Object.keys(st.wali).find(k=>st.wali[k]===g);
-        const id = d.jenis ? `${d.jenis} ${d.nomor||"-"}` : "Identitas belum diisi";
+        const d=(st.guruDetail||{})[g]||{};
+        const k=Object.keys(st.wali).find(x=>st.wali[x]===g);
+        const id=d.jenis?`${d.jenis} ${d.nomor||"-"}`:"Identitas belum diisi";
         return `<div class="guru-kartu" style="animation-delay:${i*30}ms">
           <span class="dd-avatar">${inisial(g)}</span>
-          <div class="teks"><b>${esc(g)}</b><small>${kelas?"Wali kelas "+kelas:"Guru"} &middot; ${esc(id)}</small></div>
+          <div class="teks"><b>${esc(g)}</b><small>${k?"Wali kelas "+k:"Guru"} &middot; ${esc(id)}</small></div>
           <button class="btn-ikon hapus" title="Hapus" onclick="hapusGuru(${i})">${ic("sampah","ic-sm")}</button>
         </div>`;
       }).join("")
     : `<span class="kosong-teks">Belum ada guru. Tambahkan melalui form di atas.</span>`;
 }
+
+/* Pengampu: guru bisa diisi per kelas, disalin ke semua kelas, dan tetap bisa diubah lagi */
 function setPengampu(id,k,val){
-  if (!st.pengampu[id]) st.pengampu[id] = {};
-  st.pengampu[id][k] = val;
+  if (!st.pengampu[id]) st.pengampu[id]={};
+  st.pengampu[id][k]=val;
+  let isiOtomatis=0;
+  if (val){
+    KELAS.forEach(kk=>{ if (kk!==k && !guruOf(id,kk)){ st.pengampu[id][kk]=val; isiOtomatis++; } });
+  }
   simpan(); render();
   if (!val) return;
-  const mapel = mapelById(id);
-  const {daftar} = cekBentrok();
-  const terkait = daftar.filter(b=>b.guru===val && b.kelas.some(x=>x.k===k));
+  const mapel=mapelById(id);
+  const {daftar}=cekBentrok();
+  const terkait=daftar.filter(b=>b.guru===val && b.kelas.some(x=>x.k===k));
   if (terkait.length){
-    const b = terkait[0];
+    const b=terkait[0];
     toast("bentrok","Bentrok terdeteksi",`${val} mengajar ${mapel.nama} kelas ${k} bersamaan dengan kelas ${b.kelas.filter(x=>x.k!==k).map(x=>x.k).join(", ")} pada ${b.hari}.`,4800);
-  } else toast("sukses","Pengampu diatur",`${val} untuk ${mapel.nama} kelas ${k}.`,1800);
+  } else {
+    toast("sukses","Pengampu diatur",`${val} untuk ${mapel.nama} kelas ${k}${isiOtomatis?` (otomatis diisi ke ${isiOtomatis} kelas lain yang masih kosong)`:""}.`,2600);
+  }
+}
+function salinKeSemua(id){
+  const g=guruOf(id,aktifPengampu);
+  const m=mapelById(id);
+  if (!g){ toast("peringatan","Belum ada guru","Pilih guru pengampu terlebih dahulu."); return; }
+  modalKonfirmasi("Salin ke semua kelas",`${g} akan ditetapkan sebagai pengampu ${m.nama} di seluruh kelas. Anda tetap dapat mengubahnya per kelas.`,"Salin",()=>{
+    if (!st.pengampu[id]) st.pengampu[id]={};
+    KELAS.forEach(kk=>{ st.pengampu[id][kk]=g; });
+    simpan(); render();
+    toast("sukses","Disalin ke semua kelas",`${g} untuk ${m.nama}.`,2200);
+  });
 }
 function setWali(k,val){
-  st.wali[k] = val; simpan(); render();
+  st.wali[k]=val; simpan(); render();
   toast("sukses","Wali kelas diatur",`Kelas ${k}: ${val||"belum diatur"}.`,1600);
 }
-function pilihPengampu(k){ aktifPengampu = k; renderPengampu(); }
+function pilihPengampu(k){ aktifPengampu=k; renderPengampu(); }
 function renderPengampu(){
   document.getElementById("tabPengampu").innerHTML = KELAS.map(k=>
     `<button class="${k===aktifPengampu?"aktif":""}" onclick="pilihPengampu('${k}')">Kelas ${k}</button>`).join("");
-  const k = aktifPengampu;
-  let h = `<div class="form-grid" style="grid-template-columns:1fr;margin-bottom:18px">
-    <div class="field"><label>Wali kelas ${k}</label>
-      <select class="sel" onchange="setWali('${k}',this.value)"><option value="">— belum diatur —</option>${opsiGuru(st.wali[k]||"")}</select></div></div>`;
-  h += `<div class="tabel-wrap"><table><thead><tr><th style="width:56px">No</th><th>Mata pelajaran</th><th style="text-align:center;width:120px">JTM / minggu</th><th style="min-width:260px">Guru pengampu</th></tr></thead><tbody>`;
+  const k=aktifPengampu;
+  let h=`<div class="field" style="max-width:420px"><label>Wali kelas ${k}</label>
+      <select class="sel" onchange="setWali('${k}',this.value)"><option value="">— belum diatur —</option>${opsiGuru(st.wali[k]||"")}</select></div>`;
+  h+=`<div class="tabel-wrap"><table><thead><tr><th style="width:44px">No</th><th style="min-width:180px">Mata pelajaran</th><th style="text-align:center;width:90px">JTM</th><th style="min-width:230px">Guru pengampu</th><th style="width:150px"></th></tr></thead><tbody>`;
   mapelJTM().forEach((m,i)=>{
-    const cur = guruOf(m.id,k);
-    h += `<tr class="masuk" style="--i:${i}"><td>${i+1}</td><td style="font-weight:600">${esc(m.nama)}</td>
+    const cur=guruOf(m.id,k);
+    h+=`<tr class="masuk" style="--i:${i}"><td>${i+1}</td><td style="font-weight:600">${esc(m.nama)}</td>
       <td style="text-align:center" class="totalcell">${targetOf(m,k)}</td>
       <td><select class="sel" onchange="setPengampu('${m.id}','${k}',this.value)">
         <option value="">— belum diatur —</option>${opsiGuru(cur)}
-      </select></td></tr>`;
+      </select></td>
+      <td><button class="btn kecil" onclick="salinKeSemua('${m.id}')">${ic("salin","ic-sm")} Salin ke semua kelas</button></td></tr>`;
   });
-  h += `</tbody></table></div>`;
-  document.getElementById("isiPengampu").innerHTML = h;
+  h+=`</tbody></table></div>`;
+  document.getElementById("isiPengampu").innerHTML=h;
 }
 function renderJam(){
-  document.getElementById("jamMulai").value = st.jam.mulai;
-  document.getElementById("jamMenit").value = st.jam.menit;
-  document.getElementById("jamJumlah").value = st.jam.jumlah;
-  document.getElementById("previewJam").innerHTML = slotList().map(s=>
-    `<span>${s.label}<small>JP ke-${s.jp} &middot; ${st.jam.menit} menit</small></span>`).join("");
+  document.getElementById("jamMulai").value=st.jam.mulai;
+  document.getElementById("jamMenit").value=st.jam.menit;
+  document.getElementById("jamJumlah").value=st.jam.jumlah;
+  document.getElementById("previewJam").innerHTML=slotList().map(s=>`<span>${s.label}<small>JP ke-${s.jp} &middot; ${st.jam.menit} menit</small></span>`).join("");
   ["jamMulai","jamMenit","jamJumlah"].forEach(id=>{
-    document.getElementById(id).onchange = ()=>{
-      const mulai = document.getElementById("jamMulai").value || "07:00";
-      const menit = Math.min(120,Math.max(5,parseInt(document.getElementById("jamMenit").value,10)||35));
-      const jumlah = Math.min(12,Math.max(1,parseInt(document.getElementById("jamJumlah").value,10)||9));
-      st.jam = {mulai, menit, jumlah};
-      KELAS.forEach(k=>{ if (st.jadwal[k]) st.jadwal[k] = st.jadwal[k].slice(0,jumlah); });
-      simpan(); animasiFlag = true; render();
+    document.getElementById(id).onchange=()=>{
+      const mulai=document.getElementById("jamMulai").value||"07:00";
+      const menit=Math.min(120,Math.max(5,parseInt(document.getElementById("jamMenit").value,10)||35));
+      const jumlah=Math.min(12,Math.max(1,parseInt(document.getElementById("jamJumlah").value,10)||9));
+      st.jam={mulai,menit,jumlah};
+      KELAS.forEach(k=>{ if (st.jadwal[k]) st.jadwal[k]=st.jadwal[k].slice(0,jumlah); });
+      simpan(); animasiFlag=true; render();
       toast("sukses","Jam pelajaran diperbarui","Seluruh jadwal mengikuti pengaturan baru.",2000);
     };
   });
@@ -1330,41 +1437,40 @@ function renderJam(){
 /* ---------- CEK (ADMIN) ---------- */
 function renderCek(){
   if (!adalahAdmin()) return;
-  const {daftar} = cekBentrok();
+  const {daftar}=cekBentrok();
   document.getElementById("hasilBentrok").innerHTML = daftar.length
     ? daftar.map(b=>`<div class="cek-item"><b>${esc(b.hari)} ${esc(b.jam)}</b>: guru ${esc(b.guru)} mengajar di kelas ${b.kelas.map(x=>`${esc(x.k)} (${esc(x.m)})`).join(", ")}</div>`).join("")
     : `<div class="info ok" style="margin:0">✓ Tidak ada bentrok guru.</div>`;
-  let h = `<table><thead><tr><th>Mata pelajaran</th>${KELAS.map(k=>`<th style="text-align:center">${k}</th>`).join("")}</tr></thead><tbody>`;
+  let h=`<table><thead><tr><th>Mata pelajaran</th>${KELAS.map(k=>`<th style="text-align:center">${k}</th>`).join("")}</tr></thead><tbody>`;
   mapelJTM().forEach(m=>{
-    h += `<tr><th style="white-space:nowrap">${esc(m.nama)}</th>`;
-    KELAS.forEach(k=>{ const t=terisi(k,m.id), tg=targetOf(m,k);
-      h += `<td class="${t===tg?"cek-ok":"cek-kurang"}" style="text-align:center">${t} / ${tg}</td>`; });
-    h += `</tr>`;
+    h+=`<tr><th style="white-space:nowrap">${esc(m.nama)}</th>`;
+    KELAS.forEach(k=>{ const t=terisi(k,m.id), tg=targetOf(m,k); h+=`<td class="${t===tg?"cek-ok":"cek-kurang"}" style="text-align:center">${t} / ${tg}</td>`; });
+    h+=`</tr>`;
   });
-  h += `</tbody><tfoot><tr><th>Total</th>${KELAS.map(k=>{
-    const t = mapelJTM().reduce((s,m)=>s+terisi(k,m.id),0);
-    const tg = mapelJTM().reduce((s,m)=>s+targetOf(m,k),0);
+  h+=`</tbody><tfoot><tr><th>Total</th>${KELAS.map(k=>{
+    const t=mapelJTM().reduce((s,m)=>s+terisi(k,m.id),0);
+    const tg=mapelJTM().reduce((s,m)=>s+targetOf(m,k),0);
     return `<th style="text-align:center" class="${t===tg?"cek-ok":"cek-kurang"}">${t} / ${tg}</th>`;
   }).join("")}</tr></tfoot></table>`;
-  document.getElementById("hasilJTM").innerHTML = h;
+  document.getElementById("hasilJTM").innerHTML=`<div class="tabel-wrap">${h}</div>`;
 }
 
 /* ---------- HALAMAN CETAK ---------- */
 function halamanKelas(k){
   pastikanKelas(k);
-  const slots = slotList();
-  let rows = "";
+  const slots=slotList();
+  let rows="";
   slots.forEach((sl,j)=>{
-    rows += `<tr><td class="waktu-c">${sl.label}<small>JP ke-${sl.jp}</small></td>`;
+    rows+=`<tr><td class="waktu-c">${sl.label}<small>JP ke-${sl.jp}</small></td>`;
     for (let x=0;x<HARI.length;x++){
-      const m = mapelById(cell(k,j,x));
-      rows += m ? `<td class="${kategori(m)}">${esc(m.nama)}</td>` : `<td class="kosong-c">–</td>`;
+      const m=mapelById(cell(k,j,x));
+      rows+= m ? `<td class="${kategori(m)}">${esc(m.nama)}</td>` : `<td class="kosong-c">–</td>`;
     }
-    rows += `</tr>`;
+    rows+=`</tr>`;
   });
-  const wali = st.wali[k] || "......................";
-  const nipWali = (st.guruDetail||{})[st.wali[k]] || {};
-  const idWali = nipWali.jenis ? `${nipWali.jenis} ${nipWali.nomor||"......................"}` : "";
+  const wali=st.wali[k]||"......................";
+  const d=(st.guruDetail||{})[st.wali[k]]||{};
+  const idWali=d.jenis?`${d.jenis} ${d.nomor||"......................"}`:"";
   return `<div class="page">
     <div class="kop">
       <img src="${LOGO}" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
@@ -1394,17 +1500,15 @@ function halamanKelas(k){
   </div>`;
 }
 function renderCetak(){
-  const ks = kelasSaya();
-  if (!ks.includes(aktifCetak)) aktifCetak = ks[0]||"";
-  document.getElementById("namaCetak").textContent = aktifCetak;
-  document.getElementById("tabCetak").innerHTML = ks.length ? ks.map(k=>
-    `<button class="${k===aktifCetak?"aktif":""}" onclick="pilihCetak('${k}')">Kelas ${k}</button>`).join("")
-    : "";
+  const ks=kelasSaya();
+  if (!ks.includes(aktifCetak)) aktifCetak=ks[0]||"";
+  document.getElementById("namaCetak").textContent=aktifCetak;
+  document.getElementById("tabCetak").innerHTML = ks.map(k=>`<button class="${k===aktifCetak?"aktif":""}" onclick="pilihCetak('${k}')">Kelas ${k}</button>`).join("");
   document.getElementById("pratinjau").innerHTML = aktifCetak ? halamanKelas(aktifCetak) : `<div class="kosong-besar">Belum ada kelas yang dapat dicetak.</div>`;
 }
-function pilihCetak(k){ aktifCetak = k; renderCetak(); }
+function pilihCetak(k){ aktifCetak=k; renderCetak(); }
 function cetak(list){
-  const ks = list.filter(Boolean);
+  const ks=list.filter(Boolean);
   if (!ks.length) return;
   document.getElementById("print-area").innerHTML = ks.map(halamanKelas).join("");
   window.print();
@@ -1412,46 +1516,40 @@ function cetak(list){
 
 /* ---------- CADANGAN ---------- */
 function exportJSON(){
-  const blob = new Blob([JSON.stringify(st,null,2)], {type:"application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "cadangan_jadwal_mis_al_inayah.json";
-  a.click();
+  const blob=new Blob([JSON.stringify(st,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="cadangan_jadwal_mis_al_inayah.json"; a.click();
   toast("sukses","Cadangan diunduh","File JSON berhasil dibuat.",1800);
 }
 
 /* ---------- RENDER ---------- */
 function render(){
   if (!sesi) return;
-  document.getElementById("pilihTema").value = st.tema;
-  document.documentElement.setAttribute("data-tema", st.tema);
-  const ks = kelasSaya();
-  if (!ks.includes(aktifKelas)) aktifKelas = ks[0] || "";
+  document.getElementById("pilihTema").value=st.tema;
+  document.documentElement.setAttribute("data-tema",st.tema);
+  const ks=kelasSaya();
+  if (!ks.includes(aktifKelas)) aktifKelas=ks[0]||"";
   if (aktifMenu==="dashboard") renderDashboard();
   if (aktifMenu==="input"){ renderTombolKelas(); renderJadwal(); }
   if (aktifMenu==="pengaturan") renderPengaturan();
   if (aktifMenu==="cek") renderCek();
   if (aktifMenu==="cetak") renderCetak();
-  animasiFlag = false;
+  animasiFlag=false;
 }
 
 /* ---------- INIT ---------- */
 (function init(){
   if (localStorage.getItem(KEY+"-mini")==="1"){
     document.getElementById("app").classList.add("mini");
-    document.getElementById("ikonCiut").style.transform = "rotate(180deg)";
+    document.getElementById("ikonCiut").style.transform="rotate(180deg)";
   }
   renderLogin();
-  document.addEventListener("click", e=>{
-    if (!e.target.closest("#ddLogin")) document.getElementById("ddLogin").classList.remove("buka");
-  });
-  document.getElementById("pinInput").addEventListener("keydown", e=>{ if (e.key==="Enter") masuk(); });
+  document.addEventListener("click",e=>{ if(!e.target.closest("#ddLogin")) document.getElementById("ddLogin").classList.remove("buka"); });
+  document.getElementById("pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") masuk(); });
   if (sesi && (sesi.tipe==="admin" || st.guru.includes(sesi.nama))){
     document.getElementById("login").style.display="none";
     tampilkanAplikasi();
-  } else {
-    sesi = null;
-  }
+  } else sesi=null;
 })();
 </script>
 </body>
